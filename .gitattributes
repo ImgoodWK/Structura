@@ -1,0 +1,13 @@
+# Normalise text files, protect binaries from CRLF mangling and diff noise
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.jar binary
+*.png binary
+*.jpg binary
+*.ogg binary
+*.zip binary
+
+# Generated texture sheets are large; do not try to diff them
+src/main/resources/assets/structura/textures/** -diff

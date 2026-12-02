@@ -1,0 +1,82 @@
+/*
+ * Add your dependencies here. Supported configurations:
+ *  - api("group:name:version:classifier"): if you use the types from this dependency in the public API of this mod
+ *       Available at runtime and compiletime for mods depending on this mod
+ *  - implementation("g:n:v:c"): if you need this for internal implementation details of the mod, but none of it is visible via the public API
+ *       Available at runtime but not compiletime for mods depending on this mod
+ *  - compileOnly("g:n:v:c"): if the mod you're building doesn't need this dependency during runtime at all, e.g. for optional mods
+ *       Not available at all for mods depending on this mod, only visible at compiletime for this mod
+ *  - compileOnlyApi("g:n:v:c"): like compileOnly, but also visible at compiletime for mods depending on this mod
+ *       Available at compiletime but not runtime for mods depending on this mod
+ *  - runtimeOnlyNonPublishable("g:n:v:c"): if you want to include a mod in this mod's runClient/runServer runs, but not publish it as a dependency
+ *       Not available at all for mods depending on this mod, only visible at runtime for this mod
+ *  - devOnlyNonPublishable("g:n:v:c"): a combination of runtimeOnlyNonPublishable and compileOnly for dependencies present at both compiletime and runtime,
+ *       but not published as Maven dependencies - useful for RFG-deobfuscated dependencies or local testing
+ *  - runtimeOnly("g:n:v:c"): if you don't need this at compile time, but want it to be present at runtime
+ *       Available at runtime for mods depending on this mod
+ *  - annotationProcessor("g:n:v:c"): mostly for java compiler plugins, if you know you need this, use it, otherwise don't worry
+ *  - testCONFIG("g:n:v:c") - replace CONFIG by one of the above (except api), same as above but for the test sources instead of main
+ *
+ *  - shadowImplementation("g:n:v:c"): effectively the same as API, but the dependency is included in your jar under a renamed package name
+ *       Requires you to enable usesShadowedDependencies in gradle.properties
+ *
+ *  - compile("g:n:v:c"): deprecated, replace with "api" (works like the old "compile") or "implementation" (can be more efficient)
+ *
+ * You can exclude transitive dependencies (dependencies of the chosen dependency) by appending { transitive = false } if needed,
+ * but use this sparingly as it can break using your mod as another mod's dependency if you're not careful.
+ *
+ * To depend on obfuscated jars you can use `devOnlyNonPublishable(rfg.deobf("dep:spec:1.2.3"))` to fetch an obfuscated jar from maven,
+ * or `devOnlyNonPublishable(rfg.deobf(project.files("libs/my-mod-jar.jar")))` to use a file.
+ *
+ * Gradle names for some of the configuration can be misleading, compileOnlyApi and runtimeOnly both get published as dependencies in Maven, but compileOnly does not.
+ * The buildscript adds runtimeOnlyNonPublishable to also have a runtime dependency that's not published.
+ *
+ * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
+ */
+dependencies {
+    // 建筑师工艺（AC）：CTM 外挂直接吃它的 TileShape / BlockArchitecture。
+    // `:dev` 变体是已反混淆的，编译期看到的方法名是 MCP 名，和源码一致；
+    // 运行期由 reobf 换回 srg（RFG 只映射 Minecraft，AC 自己的方法名本来就不变）。
+    // transitive = false：AC 的 POM 会把 Thaumcraft / JourneyMap 这些一起拉下来，
+    // 而 gregtech.overminddl1.com 这台机器上根本连不通（一直卡在 12KB 不动）。
+    // 我们只用 AC 自己的类，不要它的传递依赖。
+    compileOnly("com.github.GTNewHorizons:ArchitectureCraft:1.12.19:dev") { transitive = false }
+
+    // --- 渲染 / 查询环境（只进 runClient，不发布）-----------------------------
+    // runClient17 自带的只有 structura + Hodgepodge + lwjgl3ify + GTNHLib +
+    // UniMixins + GTNHExtLib，没有光影也没有看方块用的 NEI。下面这组版本**对齐
+    // `.minecraft/dev/mods` 那 19 个 mod 的实例**，两边表现一致，避免"dev 里看得见、
+    // IDEA 里看不见"。
+    //
+    // 一律用 `:dev` 变体：正式发布 jar 是 reobf 到 srg 的，在开发环境（MCP 名）
+    // 下调方法会 NoSuchMethodError —— 这也是为什么不能把 dev/mods 里的 jar 直接
+    // 拷进 run/mods 的原因。
+    //
+    // GTNHLib 不在这里重复声明：runClient 已带 0.11.48，而 Angelica 2.2.43 的 POM
+    // 只要求 ≥0.11.36；再声明一个版本反而会跟插件注入的那份打架。
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Angelica:2.2.43:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:CodeChickenCore:1.4.22:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.8.171-GTNH:dev")
+    // Postea：Angelica 的后处理/光影补丁钩子，dev 实例里也有，缺了光影菜单不完整。
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Postea:1.2.7:dev")
+
+    // --- 补齐 FalsePatternLib DepLoader 的那几个库（必须放启动 classpath）-------
+    // 现象：runClient17 在 RFB 插件初始化阶段抛
+    //   NoClassDefFoundError: xyz/wagyourtail/jvmdg/j18/stub/java_base/J_L_System
+    //   at com.gtnewhorizons.angelica.config.SystemProperties.<clinit>
+    //   由 RfbSystemClassLoader 报 "Class bytes are null"。
+    //
+    // 机制：上面这些 mod 的 `:dev` jar 通过 java.class.path 进入，由**系统**类加载器加载；
+    // 而它们声明的 `META-INF/*_deps17.json` 依赖（jvmdg-api / fastutil / joml / brigadier）
+    // 是由 FalsePatternLib DepLoader 在启动后才 addURL 到**子** LaunchClassLoader 的。
+    // 正式包里 Angelica 从 mods/ 走子加载器，所以子加载器拿到的 URL 生效；dev-run 里
+    // Angelica 走系统加载器，系统加载器看不到后加的 URL → "Class bytes are null"。
+    //
+    // 因此这四个库必须在 JVM 启动时就在 classpath 上（RFB 构造期索引 java.class.path）。
+    // 版本与 DepLoader 自己选的一致（见 run/client/falsepattern/ 里的同名文件）：
+    // jvmdg-api 用 `-downgraded-17` 分类包，其余三个就是普通 artifact。
+    runtimeOnlyNonPublishable("xyz.wagyourtail.jvmdowngrader:jvmdowngrader-java-api:2.0.1:downgraded-17")
+    runtimeOnlyNonPublishable("it.unimi.dsi:fastutil:8.5.18")
+    runtimeOnlyNonPublishable("org.joml:joml:1.10.8")
+    runtimeOnlyNonPublishable("com.mojang:brigadier:1.0.18")
+}

@@ -1,0 +1,8 @@
+// 额外的依赖仓库。GTNH 的 convention 插件已经加了 GTNH Maven / Maven Central，
+// 但国内直连 Central 只有 ~250KB/s，这里把阿里云镜像排在最前面做加速。
+repositories {
+    maven {
+        name = "Aliyun Public"
+        url = "https://maven.aliyun.com/repository/public"
+    }
+}

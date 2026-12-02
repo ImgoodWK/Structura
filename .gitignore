@@ -1,0 +1,30 @@
+# Gradle / build output
+build/
+out/
+.gradle/
+run/
+*.class
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local debug / probe artifacts (never part of a release)
+structura_*.flag
+_node.log
+hs_err_pid*.log
+replay_pid*.log
+
+# Keep the Gradle wrapper jar even though *.jar is a build artifact
+!gradle/wrapper/gradle-wrapper.jar
