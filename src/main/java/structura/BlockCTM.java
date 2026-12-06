@@ -60,6 +60,12 @@ public class BlockCTM extends BlockB {
         list.add(new ItemStack(item, 1, 0));
     }
 
+    /** 物品只有 0 档：其余 metadata 是连接状态，取不到也不该进凿子清单。 */
+    @Override
+    public int itemVariants() {
+        return 1;
+    }
+
     @Override
     public int damageDropped(int meta) {
         return 0;

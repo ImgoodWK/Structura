@@ -42,6 +42,16 @@ dependencies {
     // 我们只用 AC 自己的类，不要它的传递依赖。
     compileOnly("com.github.GTNewHorizons:ArchitectureCraft:1.12.19:dev") { transitive = false }
 
+    // --- AE2（可选软前置）-----------------------------------------------------
+    // structura.compat.ae2 整包只在装 AE2 时用 Class.forName 反射加载，但编译期必须有
+    // AE2 的 API 类，否则那 7 个文件全是"程序包 appeng 不存在"。
+    //
+    // 必须用 `:dev` 变体（已反混淆，方法名是 MCP 名）；正式 jar 是 reobf 到 srg 的，
+    // 在开发环境里引用它的 MC 覆写方法会 NoSuchMethodError。
+    // compileOnly 管编译期；runtimeOnlyNonPublishable 让 runClient 里也真的有 AE2。
+    compileOnly("com.github.GTNewHorizons:Applied-Energistics-2-Unofficial:rv3-beta-1095-GTNH:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Applied-Energistics-2-Unofficial:rv3-beta-1095-GTNH:dev")
+
     // --- 渲染 / 查询环境（只进 runClient，不发布）-----------------------------
     // runClient17 自带的只有 structura + Hodgepodge + lwjgl3ify + GTNHLib +
     // UniMixins + GTNHExtLib，没有光影也没有看方块用的 NEI。下面这组版本**对齐

@@ -310,3 +310,39 @@ structura.copy.modeset=Paste range: %s
 structura.copy.cancel=Pending corner cleared
 structura.tooltip.mark.readout=Applied - %s
 tile.structura.node_post.name=Node Post
+
+# ---- 0.73.0 base blank / chisel ----
+tile.structura.base_blank.name=Construction Blank
+structura.tooltip.base=Put it in a Chisel to carve other forms in its group; carve it back to undo
+
+# ---- 0.74.0 hempcrete facings / wrench ----
+tile.structura.hemp_base.name=Hempcrete Blank
+tile.structura.hemp_face.out.name=Hempcrete Facing (Raised)
+tile.structura.hemp_face.in.name=Hempcrete Facing (Recessed)
+tile.structura.hemp_face.mix.name=Hempcrete Facing (Mixed)
+tile.structura.hemp_face_inv.out.name=Hempcrete Facing (Raised, Inverted)
+tile.structura.hemp_face_inv.in.name=Hempcrete Facing (Recessed, Inverted)
+tile.structura.hemp_face_inv.mix.name=Hempcrete Facing (Mixed, Inverted)
+tile.structura.hemp_face_bold.out.name=Hempcrete Facing (Raised, Bold Frame)
+tile.structura.hemp_face_bold.in.name=Hempcrete Facing (Recessed, Bold Frame)
+tile.structura.hemp_face_bold.mix.name=Hempcrete Facing (Mixed, Bold Frame)
+tile.structura.hemp_face_bold_inv.out.name=Hempcrete Facing (Raised, Bold Frame, Inverted)
+tile.structura.hemp_face_bold_inv.in.name=Hempcrete Facing (Recessed, Bold Frame, Inverted)
+tile.structura.hemp_face_bold_inv.mix.name=Hempcrete Facing (Mixed, Bold Frame, Inverted)
+tile.structura.hemp_face_round.out.name=Hempcrete Facing (Raised, Rounded)
+tile.structura.hemp_face_round.in.name=Hempcrete Facing (Recessed, Rounded)
+tile.structura.hemp_face_round.mix.name=Hempcrete Facing (Mixed, Rounded)
+tile.structura.hemp_face_round_inv.out.name=Hempcrete Facing (Raised, Rounded, Inverted)
+tile.structura.hemp_face_round_inv.in.name=Hempcrete Facing (Recessed, Rounded, Inverted)
+tile.structura.hemp_face_round_inv.mix.name=Hempcrete Facing (Mixed, Rounded, Inverted)
+item.structura.wrench.name=Construction Wrench
+structura.tooltip.rotatable=Right-click with a wrench to rotate (GT wrenches work too)
+
+# ---- Custom facing panel (0.76.0) ----
+tile.structura.custom_panel.name=Custom Facing Panel
+container.structura.custom_panel=Custom Facing Panel
+tooltip.structura.panel.hint=Right-click to open: put one block per cell, glow is per cell
+tile.structura.panel_fabricator.name=Panel Fabricator
+container.structura.fabricator=Panel Fabricator
+tile.structura.panel_patterns.name=Panel Pattern Provider
+container.structura.panel_patterns=Panel Pattern Provider

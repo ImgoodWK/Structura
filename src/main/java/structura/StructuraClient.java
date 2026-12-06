@@ -40,6 +40,19 @@ public final class StructuraClient {
             StructuraRender.PANEL = RenderingRegistry.getNextAvailableRenderId();
             RenderingRegistry.registerBlockHandler(new PanelRenderer());
         }
+        if (StructuraRender.CUSTOM <= 0) {
+            StructuraRender.CUSTOM = RenderingRegistry.getNextAvailableRenderId();
+            RenderingRegistry.registerBlockHandler(new structura.panel.CustomPanelRenderer());
+        }
+        // 汉麻装饰面：四个侧面的 UV 在原版标准渲染里有两个是镜像的，凹槽会读成凸条，
+        // 只能自己发顶点。见 HempFaceRenderer 的类注释。
+        if (StructuraRender.HEMP <= 0) {
+            StructuraRender.HEMP = RenderingRegistry.getNextAvailableRenderId();
+            RenderingRegistry.registerBlockHandler(new HempFaceRenderer());
+        }
+        // 定制装饰板的外观包可能比方块实体先到（区块分批填），每 10 tick 重试一次
+        cpw.mods.fml.common.FMLCommonHandler.instance().bus()
+                .register(new structura.panel.PacketPanelSync.Ticker());
         if (StructuraRender.TRIM <= 0) {
             StructuraRender.TRIM = RenderingRegistry.getNextAvailableRenderId();
             RenderingRegistry.registerBlockHandler(new TrimRenderer());
@@ -111,6 +124,11 @@ public final class StructuraClient {
         if (structura.debug.GraffitiProbe.enabled()) {
             cpw.mods.fml.common.FMLCommonHandler.instance().bus()
                     .register(new structura.debug.GraffitiProbe());
+        }
+        // 汉麻装饰面的自动验收：立一面墙、三种 lightmap 各拍一张（见 HempProbe）。
+        if (structura.debug.HempProbe.enabled()) {
+            cpw.mods.fml.common.FMLCommonHandler.instance().bus()
+                    .register(new structura.debug.HempProbe());
         }
     }
 

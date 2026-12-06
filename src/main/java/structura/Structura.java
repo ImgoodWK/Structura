@@ -3,6 +3,8 @@ package structura;
 import java.util.ArrayList;
 import java.util.List;
 
+import cpw.mods.fml.common.FMLLog;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -18,6 +20,7 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.world.ChunkWatchEvent;
 
+import structura.compat.ChiselCarving;
 import structura.decor.DecorDiag;
 import structura.decor.HandlerDecor;
 import structura.decor.HandlerDecorSync;
@@ -44,6 +47,11 @@ import structura.node.RecipeNodeCopy;
 import structura.node.TileNode;
 import structura.frame.HandlerFramePlace;
 import structura.frame.PacketFramePlace;
+import structura.panel.BlockCustomPanel;
+import structura.panel.ItemBlockCustomPanel;
+import structura.panel.PacketPanelApply;
+import structura.panel.PacketPanelSync;
+import structura.panel.TileCustomPanel;
 
 /**
  * Structura —— 纯建材向 Mod。
@@ -54,7 +62,16 @@ import structura.frame.PacketFramePlace;
  * 所有方块由一张静态表声明，顺序即创造栏顺序，也是验收探针的展示顺序。
  */
 @Mod(modid = Structura.MODID, name = "Structura", version = Structura.VERSION,
-        acceptedMinecraftVersions = "[1.7.10]")
+        acceptedMinecraftVersions = "[1.7.10]",
+        // 凿子是软前置：没有它也能启动（退回 1:1 合成），
+        // 但"after:" 保证有它时我们的 init 排在它之后 —— CarvingUtils.chisel
+        // 是在 Chisel 的静态初始化里赋值的，早于它调用只会拿到 null。
+        //
+        // AE2 同理：AEApi.instance() 的第一次触碰会把 AE2 那一整条静态初始化链
+        // （Api → RegistryContainer → GrinderRecipeManager → AELog）拉起来，
+        // 而它本应由 AE2 自己的 preInit 完成。排晚一点，方块注册和配方都不会
+        // 在 AE2 半初始化时踩到它（0.76.1 就是在这里崩的）。
+        dependencies = "after:chisel;after:appliedenergistics2")
 public class Structura {
 
     public static final String MODID = "structura";
@@ -67,9 +84,23 @@ public class Structura {
      * 字段由构建脚本按 {@code OUT_VER} 注入。0.23.0 就因为这里忘了改，
      * FML 日志一直报 0.15.2，排查时被骗过两次。
      */
-    public static final String VERSION = "0.72.29";
+    public static final String VERSION = "0.76.11";
 
     public static CreativeTabs TAB;
+
+    /**
+     * mod 实例。{@code openGui} 要它（Forge 按 mod 实例找 GUI handler），
+     * 而本 mod 之前所有面板都是客户端直接 {@code displayGuiScreen}，没用到过。
+     */
+    @cpw.mods.fml.common.Mod.Instance(MODID)
+    public static Structura instance;
+
+    /** GUI id：定制装饰板（Container + GuiContainer）。 */
+    public static final int GUI_CUSTOM_PANEL = 1;
+    /** GUI id：无 AE 的装饰板合成台。 */
+    public static final int GUI_FABRICATOR = 2;
+    /** GUI id：AE 样板供应器。 */
+    public static final int GUI_AE_PATTERNS = 3;
 
     /** 客户端改装饰 -> 服务端的唯一通道。服务端不主动发，数据同步走方块实体的描述包。 */
     public static SimpleNetworkWrapper NET;
@@ -79,6 +110,67 @@ public class Structura {
 
     /** 节点桩：成组连线的小立柱。 */
     public static BlockNode NODE;
+
+    /**
+     * 构筑原坯：本模组唯一自带配方的基础块（0.73.0）。
+     * 其余建材全部通过凿子从它凿出来，见 {@link #CARVABLE}。
+     */
+    public static BlockBase BASE;
+
+    /**
+     * 汉麻混凝土料坯（0.74.0）：白色汉麻混凝土 + 构筑原坯换来的中间料。
+     * 它是汉麻组 {@code structura:hemp} 的 order 0，也只在凿子里存在。
+     */
+    public static BlockBase HEMP_BASE;
+
+    /**
+     * 汉麻装饰面的全部「造型 × 配色」（0.74.0 起，0.75.0 / 0.75.1 扩表）。
+     *
+     * <p>每个方块都是 <b>3 形态 × 4 朝向</b>（{@code meta = 形态*4 + 朝向}）= 12 档，
+     * 而 meta 只有 0..15 —— <b>一个方块塞不下两种造型或两种配色</b>。
+     * 所以这里每多一种造型/配色就多一个方块，靠这张表统一注册。
+     *
+     * <p>顺序 = 凿子组顺序 = 创造栏顺序：
+     * 标准正色 → 标准反色 → 粗框正色 → 粗框反色 → 圆角正色 → 圆角反色。
+     */
+    public static final String[] HEMP_FACE_KEYS = {
+            "hemp_face", "hemp_face_inv",
+            "hemp_face_bold", "hemp_face_bold_inv",
+            "hemp_face_round", "hemp_face_round_inv",
+    };
+
+    /** 按 {@link #HEMP_FACE_KEYS} 顺序登记出来的实例，凿子组按这个顺序铺。 */
+    public static final List<BlockHempFace> HEMP_FACES = new ArrayList<BlockHempFace>();
+
+    /**
+     * 定制装饰板（0.76.0）：两格三角格各自贴一种材质，可单独勾发光。
+     * <p>外观存在方块实体里（两格 × 方块名 + meta + 发光位，meta 装不下），
+     * 所以它<b>不是</b> BlockB 家族 —— 那套的 metadata 语义是"变种"，
+     * 而这里 metadata 恒为 0。
+     */
+    public static BlockCustomPanel CUSTOM_PANEL;
+
+    /** 无 AE 时的装饰板合成台（0.76.0）：目标槽 + 两个原料槽，够料就出成品。 */
+    public static Block FABRICATOR;
+
+    /** AE 样板供应器（0.76.0）：3×9 标记格，接进 ME 网络后被标记的板子在终端里"可合成"。 */
+    public static Block AE_PATTERNS;
+
+    /** 自带转向扳手（没有 GT 的环境用；装了 GTNH 时 GT 的扳手也能转）。 */
+    public static ItemWrench WRENCH;
+
+    /**
+     * 可凿清单，每项 {@code Object[]{Block, Integer 变体数}}。
+     * <p>只收"已经定稿的整块建材"—— DEFS 里的立方体（含玻璃 / 灯板）、无缝大板、
+     * 金箔、材质过渡。构建块 / 管路 / 金属框板 / 线脚 / 覆板暂时不入组：
+     * 它们的几何还没定稿，混进来会让人以为"凿出来就长这样"。
+     * <p>孪生「点亮」实例也不入组 —— 它是同一种材质的另一档亮度，
+     * 由照明笔切换，放进凿子只会把清单撑成两倍。
+     * <p>材质过渡（{@link BlockBlend}）也不入组：它的 8 档在物品形态共用
+     * 同一张图标（{@code getIcon} 永远给 A 面），凿子里会变成 32 个长得一样的
+     * 条目。等做出"按档位出图标"再收，或者以后单独给一条配方。
+     */
+    public static final List<Object[]> CARVABLE = new ArrayList<Object[]>();
 
     /** 注册顺序 = 展示顺序，探针按此摆墙。 */
     public static final List<Block> ALL = new ArrayList<Block>();
@@ -393,6 +485,11 @@ public class Structura {
             {"blend_rusted_steel",   "rusted_steel", "polished_steel", IRON},
     };
 
+    /** 记一个可凿方块。变体数取"物品能表示的档数"，不是贴图张数（过渡块两者不同）。 */
+    private static void addCarvable(Block block, int metas) {
+        CARVABLE.add(new Object[]{block, Integer.valueOf(metas)});
+    }
+
     /** 建建材方块。孪生体要用同一套参数再建一个，所以抽成方法免得两处走样。 */
     private static BlockB makeBlock(String uname, String[] texs, int matKind, Material mat,
                                     float hard, float res, boolean metalSound,
@@ -429,7 +526,12 @@ public class Structura {
         NET.registerMessage(PacketNodeAsk.Handler.class, PacketNodeAsk.class, 8, Side.SERVER);
         NET.registerMessage(PacketNodeInfo.Handler.class, PacketNodeInfo.class, 9, Side.CLIENT);
         NET.registerMessage(PacketNodeEdit.Handler.class, PacketNodeEdit.class, 10, Side.SERVER);
-
+        // ---- 定制装饰板（0.76.0）：写入/清空（C->S）+ 整块外观快照（S->C）----
+        NET.registerMessage(PacketPanelApply.Handler.class, PacketPanelApply.class, 11, Side.SERVER);
+        NET.registerMessage(PacketPanelSync.Handler.class, PacketPanelSync.class, 12, Side.CLIENT);
+        // 三个新方块面板都是 Container/GuiContainer，第一次用 Forge 的 openGui 通道
+        cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(
+                instance, new structura.panel.GuiHandler());
         for (Object[] d : DEFS) {
             String name = (String) d[0];
             String[] texs = (String[]) d[1];
@@ -467,6 +569,70 @@ public class Structura {
 
             ALL.add(b);
             ALL_NAMES.add(name);
+            addCarvable(b, b.itemVariants());
+        }
+
+        // ---- 构筑原坯：唯一写配方的基础块，其余全靠凿子凿出来（0.73.0）----
+        // 放在 DEFS 循环之后：它是"底料"，在创造栏里排在 76 种建材后面，
+        // 不打断原来按材质分行的顺序（探针摆墙也沿用这个顺序）。
+        BASE = new BlockBase(MODID + ".base_blank");
+        GameRegistry.registerBlock(BASE, ItemBlockBase.class, MODID + "_base_blank");
+        ALL.add(BASE);
+        ALL_NAMES.add("base_blank");
+        // 插到队首：order 0 = 凿子 GUI 第一页第一格，世界左键循环也从它开始。
+        // （addCarvable 是追加，放在这里会把原坯排到 80 多档之后。）
+        CARVABLE.add(0, new Object[]{BASE, Integer.valueOf(1)});
+
+        // ---- 汉麻混凝土装饰线（0.74.0）----
+        // 汉麻混凝土是 Chisel 自带方块，block+meta 已经归在 chisel 的 hempcrete 组里，
+        // 硬抢会把那 16 色从原组抹掉。所以隔一层料坯：玩家用 白色汉麻混凝土 + 原坯
+        // 换到 HEMP_BASE，它才是新组 structura:hemp 的 order 0。
+        HEMP_BASE = new BlockBase(MODID + ".hemp_base", "hemp_base");
+        GameRegistry.registerBlock(HEMP_BASE, ItemBlockBase.class, MODID + "_hemp_base");
+        ALL.add(HEMP_BASE);
+        ALL_NAMES.add("hemp_base");
+
+        // 一套配色/造型一个方块（12 档占满 meta，见 HEMP_FACE_KEYS 的说明）。
+        // 贴图前缀与语言键前缀都用同一个 key：hemp_face_round → hemp_face_round_out…
+        for (String key : HEMP_FACE_KEYS) {
+            BlockHempFace b = new BlockHempFace(MODID + "." + key, key, key);
+            GameRegistry.registerBlock(b, ItemBlockHempFace.class, MODID + "_" + key);
+            ALL.add(b);
+            ALL_NAMES.add(key);
+            HEMP_FACES.add(b);
+        }
+
+        WRENCH = new ItemWrench();
+        GameRegistry.registerItem(WRENCH, MODID + "_wrench");
+
+        // ---- 定制装饰板（0.76.0）----
+        // 外观在方块实体里（两格材质 × 方块名 + meta + 发光位），所以它必须挂 TE。
+        // 这一个方块也是"发光版材质图标"的登记口（见 BlockCustomPanel#registerBlockIcons）。
+        GameRegistry.registerTileEntity(TileCustomPanel.class, MODID + "_custom_panel");
+        CUSTOM_PANEL = new BlockCustomPanel();
+        GameRegistry.registerBlock(CUSTOM_PANEL, ItemBlockCustomPanel.class, MODID + "_custom_panel");
+        ALL.add(CUSTOM_PANEL);
+        ALL_NAMES.add("custom_panel");
+
+        // ---- 装饰板合成台（0.76.0）：无 AE 时的自动化 ----
+        GameRegistry.registerTileEntity(structura.auto.TilePanelFabricator.class,
+                MODID + "_panel_fabricator");
+        FABRICATOR = new structura.auto.BlockPanelFabricator();
+        GameRegistry.registerBlock(FABRICATOR, MODID + "_panel_fabricator");
+        ALL.add(FABRICATOR);
+        ALL_NAMES.add("panel_fabricator");
+
+        // ---- AE 样板供应器（0.76.0）：整个 compat/ae2 包都靠反射加载 ----
+        // 没有 AE2 的整合包里，直接 import 就会在类加载阶段 NoClassDefFoundError，
+        // 而这个包挂的是方块 + 方块实体（GameRegistry 会去摸）。所以这里只给一个字符串。
+        if (Loader.isModLoaded("appliedenergistics2")) {
+            try {
+                Class.forName("structura.compat.ae2.Ae2Init").getMethod("init").invoke(null);
+            } catch (Throwable t) {
+                FMLLog.info("[Structura] AE2 兼容初始化失败（已跳过）：" + t);
+            }
+        } else {
+            FMLLog.info("[Structura] 没装 AE2（appliedenergistics2）：跳过样板供应器");
         }
 
         // ---- 构建块：每种材质一套四形状，贴图复用同名的体材质 ----
@@ -537,6 +703,7 @@ public class Structura {
             GameRegistry.registerBlock(p, MODID + "_" + name);
             ALL.add(p);
             ALL_NAMES.add(name);
+            addCarvable(p, 1);
         }
 
         // ---- 褶皱金箔：跨 GW×GH 格连续，变体由组坐标哈希挑 ----
@@ -554,6 +721,7 @@ public class Structura {
             GameRegistry.registerBlock(p, MODID + "_" + name);
             ALL.add(p);
             ALL_NAMES.add(name);
+            addCarvable(p, 1);
         }
 
         // ---- 线脚：四种形状，共用一张中性型材图，颜色全靠调色台 ----
@@ -589,7 +757,9 @@ public class Structura {
             Material mat = kind == IRON ? Material.iron : Material.rock;
             BlockBlend bl = new BlockBlend(MODID + "." + name, texA, texB,
                     mat, 4.0F, 16.0F, kind == IRON);
-            GameRegistry.registerBlock(bl, MODID + "_" + name);
+            // 物品必须走 ItemBlockBlend：创造栏列的是 8 个过渡档，默认 ItemBlock 的
+            // getMetadata 恒返回 0，挑到第 5 档放下去还是第 0 档（见 ItemBlockBlend）。
+            GameRegistry.registerBlock(bl, ItemBlockBlend.class, MODID + "_" + name);
             ALL.add(bl);
             ALL_NAMES.add(name);
         }
@@ -611,8 +781,127 @@ public class Structura {
         }
     }
 
+    /**
+     * 原坯经济（0.73.0）：一条便宜配方 + 一个凿子组。
+     *
+     * <p>只给"构筑原坯"写配方，其余 80 多档建材通过凿子从它换出来 —— 这样
+     * 配方表只有一条，新增材质也不用再补配方，新材质只要追加到
+     * {@link #CARVABLE} 就自动进凿子清单。
+     *
+     * <p>为什么不把配方写成矿辞（{@code "sand"} / {@code "gravel"}）：
+     * GTNH 里这两个矿辞底下挂着十几种粉和碎块，配方界面会变成一长串
+     * "看起来都行、实际只有一个能用"的条目；原版的沙/砾/粘土球反而最直观。
+     */
+    private void registerBaseEconomy() {
+        GameRegistry.addRecipe(new net.minecraft.item.ItemStack(BASE, 16),
+                "SGS", "GCG", "SGS",
+                'S', net.minecraft.init.Blocks.sand,
+                'G', net.minecraft.init.Blocks.gravel,
+                'C', net.minecraft.init.Items.clay_ball);
+
+        boolean carved = false;
+        if (Loader.isModLoaded("chisel")) {
+            carved = ChiselCarving.install(CARVABLE);
+        } else {
+            FMLLog.info("[Structura] 没装凿子（chisel）：跳过可凿组登记");
+        }
+        if (!carved) {
+            registerFallbackRecipes();
+        }
+    }
+
+    /**
+     * 汉麻装饰线（0.74.0）：一条料坯配方 + 第二个凿子组 {@code structura:hemp}。
+     *
+     * <p>原料是 Chisel 自带的白色汉麻混凝土（{@code ChiselBlocks.hempcrete} meta 0）。
+     * 拿不到（没装凿子 / 字段改名）就整条线跳过 —— 汉麻混凝土本身就不存在，
+     * 无中生有地给个配方反而会让玩家做出"没有原料也能合成"的怪东西。
+     *
+     * <p>1 : 2 的理由：原坯本身是 16 个/次、汉麻也不贵，1:1 会让玩家觉得"混一下
+     * 白干活"；1:2 让这一步有正收益，又不至于让料坯变成白送。
+     */
+    private void registerHempEconomy() {
+        net.minecraft.item.ItemStack white = ChiselCarving.hempStack();
+        if (white == null) {
+            FMLLog.info("[Structura] 没找到汉麻混凝土（chisel 未装或字段改名）：跳过汉麻线");
+            return;
+        }
+        GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(HEMP_BASE, 2),
+                white, new net.minecraft.item.ItemStack(BASE, 1, 0));
+
+        if (!Loader.isModLoaded("chisel")) {
+            return;
+        }
+        List<Object[]> entries = new ArrayList<Object[]>();
+        entries.add(new Object[]{HEMP_BASE, new int[]{0}});
+        for (BlockHempFace face : HEMP_FACES) {
+            for (int v = 0; v < BlockHempFace.VARIANTS; v++) {
+                // 只登记朝向 0（meta = 形态*4）：凿子的变体匹配是精确 block+meta，
+                // 朝向 1/2/3 登记进去只会在 GUI 里变成三倍重复条目。
+                entries.add(new Object[]{face, new int[]{BlockHempFace.metaOf(v, 0)}});
+            }
+        }
+        ChiselCarving.installMetas(ChiselCarving.GROUP_HEMP, entries);
+
+        // 自带扳手进通用矿辞，认矿辞的其它 Mod 扳手也能转
+        net.minecraftforge.oredict.OreDictionary.registerOre("craftingToolWrench", WRENCH);
+    }
+
+    /**
+     * 装饰板线（0.76.0）：空白定制板 + 无 AE 的合成台。
+     *
+     * <p>空板只是一层"三角对分的壳"，材质全靠 GUI 灌进去，所以配方给得便宜 ——
+     * 玩家要反复试配色，材料贵了他做两块就不想动了。1 原坯 + 1 玻璃出 4 块：
+     * 四块正好够铺一格地板看效果，又不至于白送到满地乱丢。
+     *
+     * <p>合成台落在"原坯 + 两个活塞 + 铁 + 红石"这个价位：它是纯装饰产线，
+     * 不该跟真正的机器抢 GT 的铁。GTNH 里活塞本身要铁 + 木板 + 圆石，
+     * 已经替我们压住了下限。
+     *
+     * <p>AE 版的配方在 {@code compat/ae2/Ae2Init} 里 —— 在这里引用 AE 材料会让
+     * 没装 AE 的整合包在类加载阶段就炸（本类是最先被摸的那个）。
+     */
+    private void registerPanelEconomy() {
+        GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(CUSTOM_PANEL, 4),
+                new net.minecraft.item.ItemStack(BASE, 1, 0),
+                new net.minecraft.item.ItemStack(net.minecraft.init.Blocks.glass, 1));
+        GameRegistry.addRecipe(new net.minecraft.item.ItemStack(FABRICATOR, 1),
+                "IRI", "PBP", "IRI",
+                'I', net.minecraft.init.Items.iron_ingot,
+                'R', net.minecraft.init.Items.redstone,
+                'P', net.minecraft.init.Blocks.piston,
+                'B', new net.minecraft.item.ItemStack(BASE, 1, 0));
+    }
+
+    /**
+     * 没有凿子（或凿子 API 对不上）时的退化路径：1 原坯 → 1 档建材。
+     *
+     * <p>只在这种情况下注册 —— 有凿子时这些 1:1 合成会把 NEI 的合成表刷出
+     * 一百多条同输入配方，玩家反而找不到凿子那条正路。没有凿子时它们是
+     * 仅有的获取方式，宁可难看也不能让内容变成死物。
+     */
+    private void registerFallbackRecipes() {
+        int n = 0;
+        for (Object[] e : CARVABLE) {
+            Block b = (Block) e[0];
+            if (b == BASE) {
+                continue;
+            }
+            int metas = ((Integer) e[1]).intValue();
+            for (int m = 0; m < metas; m++) {
+                GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(b, 1, m),
+                        new net.minecraft.item.ItemStack(BASE, 1, 0));
+                n++;
+            }
+        }
+        FMLLog.info("[Structura] 凿子不可用，已登记 %d 条 1:1 兜底合成（原坯 -> 建材）", n);
+    }
+
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
+        registerBaseEconomy();
+        registerHempEconomy();
+        registerPanelEconomy();
         // 首批 64 个节点桩 —— 随机组号由 IRecipe 现生成，不能用原版有序配方
         net.minecraft.item.crafting.CraftingManager.getInstance().getRecipeList()
                 .add(new RecipeNodeBatch(new net.minecraft.item.ItemStack(NODE)));
@@ -622,6 +911,18 @@ public class Structura {
         // 区块跟踪事件 —— 0.33.0 的"重进世界不丢装饰"就靠它和
         // TileDecor#updateEntity 里那段自举配合，见 onChunkWatch。
         MinecraftForge.EVENT_BUS.register(this);
+
+        // ---- AE2 配方：必须等到 init 才能碰 AEApi（0.76.1 的崩溃）----
+        // preInit 阶段碰 AEApi.instance() 会把 AE2 的静态初始化链提前拉起来，
+        // 那时 AELog 还没就绪 → NPE → AE2 被打成 UCE，整包起不来。
+        // FML 保证所有 mod 的 preInit 跑完才有 init，所以这里一定安全。
+        if (Loader.isModLoaded("appliedenergistics2")) {
+            try {
+                Class.forName("structura.compat.ae2.Ae2Init").getMethod("initRecipes").invoke(null);
+            } catch (Throwable t) {
+                FMLLog.info("[Structura] AE2 配方登记失败（已跳过）：" + t);
+            }
+        }
     }
 
     /**
@@ -668,6 +969,13 @@ public class Structura {
             if (te instanceof TileNode) {
                 NodeSync.rebind(e.player.worldObj, (TileNode) te);
                 NodeSync.sendTo(e.player.worldObj, (TileNode) te, e.player);
+                e.player.worldObj.markBlockForUpdate(te.xCoord, te.yCoord, te.zCoord);
+                sent++;
+                continue;
+            }
+            // 定制装饰板同理：外观在方块实体里，S35 到不了客户端，走自家包补一次
+            if (te instanceof TileCustomPanel) {
+                ((TileCustomPanel) te).pushTo(e.player);
                 e.player.worldObj.markBlockForUpdate(te.xCoord, te.yCoord, te.zCoord);
                 sent++;
                 continue;

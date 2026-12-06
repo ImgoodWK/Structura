@@ -23,6 +23,26 @@ public class ItemBlockB extends ItemBlock {
         setHasSubtypes(names.length > 1);
     }
 
+    /**
+     * <b>必须有。</b>1.7.10 的 {@code Item.getMetadata(int)} 恒返回 {@code 0}
+     * （{@code ItemBlock} 也没有覆写），而 {@code ItemBlock#onItemUse} 走的正是
+     * {@code int i1 = this.getMetadata(stack.getItemDamage())} ——
+     * 不覆写的话<b>任何变种方块放下去都是 meta 0</b>。
+     *
+     * <p>0.76.11 就是栽在这上面：汉麻装饰板有 3 个形态（meta 0/4/8），物品图标、
+     * 名字、凿子组全对，可玩家不管拿哪个放下去，世界里都是 meta 0 那一个形态 ——
+     * 于是"物品栏里一个凹一个凸，世界对照两块一模一样"。存档实测也印证了：
+     * 玩家摆的两组 2×2 共 8 块，meta 全是 0。
+     *
+     * <p>原版羊毛 / 台阶的 {@code ItemCloth}、{@code ItemSlab} 都覆写了这个方法，
+     * 我们自己的 {@link ItemBlockShape} 也覆写了 —— 只有这条主干漏了。
+     * {@link BlockB} 的 meta 就是变种下标，物品 damage 就是 meta，直接返回即可。
+     */
+    @Override
+    public int getMetadata(int damage) {
+        return damage;
+    }
+
     @Override
     public String getUnlocalizedName(ItemStack stack) {
         if (names.length <= 1) {

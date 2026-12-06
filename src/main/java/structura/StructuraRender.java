@@ -28,11 +28,20 @@ public final class StructuraRender {
     /** 材质过渡：A→B 的分段渐变。 */
     public static int BLEND = 0;
 
+    /** 定制装饰板：一个面要画两半不同贴图，原版标准渲染做不到。 */
+    public static int CUSTOM = 0;
+
     /**
      * 节点桩：什么都不画，只认领格子（本体走 TESR）。
      * <b>不能返回 -1</b> —— 见 {@code RenderNode} 的类注释。
      */
     public static int NODE = 0;
+
+    /**
+     * 汉麻装饰面：六个面手写顶点，只为把四个侧面的 UV 统一成"从外面看 u 向右"，
+     * 顺带丢掉原版标准渲染的顶点 AO。见 {@code HempFaceRenderer} 的类注释。
+     */
+    public static int HEMP = 0;
 
     private StructuraRender() {
     }

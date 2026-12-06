@@ -84,6 +84,16 @@ public class BlockB extends Block {
         return texNames.length;
     }
 
+    /**
+     * 物品 / 创造栏能表示的档数。
+     * <p>和 {@link #variantCount()} 不是一回事：CTM 方块的 metadata 是<b>连接状态</b>，
+     * 只有 0 档能作为物品存在（{@code BlockCTM#damageDropped} 恒返回 0）。
+     * 凿子那边要的是"物品能表示的档"，给多了会登记出一批永远取不到的 meta。
+     */
+    public int itemVariants() {
+        return variantCount();
+    }
+
     public int variantOf(int meta) {
         int n = texNames.length;
         if (n <= 0) {

@@ -1,6 +1,6 @@
 # Structura
 
-**HD building materials for Minecraft 1.7.10 — 115 blocks, 287 variants, procedurally generated 64× textures with labPBR normals, emissive lighting and self-connecting pipes.**
+**HD building materials for Minecraft 1.7.10 — 120 blocks, procedurally generated 64× textures with labPBR normals, emissive lighting, self-connecting pipes and configurable decorative panels.**
 
 Structura is a decoration-first mod: no machines, no progression, just surfaces. Every texture is generated from code, so the whole set shares one lighting model — metal reads as metal, glass reads as glass, and emissive panels actually light up under a PBR shaderpack.
 
@@ -19,7 +19,10 @@ Structura is a decoration-first mod: no machines, no progression, just surfaces.
 | **Pipes & cables** | 6 solid conduits + 6 pulsed energy conduits, auto-connecting across all six neighbours (CTM) |
 | **Markings & decals** | warning stripes, hazard plates, arrow / hazard / number / zone decals, trim and crown mouldings |
 | **Weathering** | rust, oil, dust, moss, water, cracks and graffiti overlays, each in 5 intensity levels |
-| **Tools** | light wand, marking wand, copy wand, and a node post with in-world cable routing |
+| **Decorative faces** | hemp panel faces in raised / recessed / mixed variants, five silhouettes (square, bold, bold-inverted, rounded, rounded-inverted), four rotations each, plain and polished |
+| **Configurable panels** | two-material custom panels — pour any two blocks into the GUI, flag each half as emissive, one block covers the whole set |
+| **Automation** | pattern fabricator (target block is never consumed, top-in / bottom-out for hoppers and GT pipes), AE2 pattern provider that turns a 3×9 panel grid into crafting patterns |
+| **Tools** | light wand, marking wand, copy wand, wrench, and a node post with in-world cable routing |
 
 ## Requirements
 
@@ -57,7 +60,7 @@ Requires **JDK 17 or newer**.
 
 ```bash
 ./gradlew build
-# -> build/libs/structura-0.72.29.jar
+# -> build/libs/structura-0.76.11.jar
 ```
 
 `./gradlew runClient` starts a development client with Angelica, NEI and CodeChickenCore already on the classpath, so shaders can be tested without assembling a pack.
@@ -68,6 +71,7 @@ Requires **JDK 17 or newer**.
 
 - Developed and tested on **GTNH 2.8.x / 2.9.x**; it also runs on a plain Forge 1.7.10 client, just without PBR.
 - ArchitectureCraft is optional: if it is installed, its blocks are filtered out of the frame item. No other mod is required.
+- AE2 is optional: the pattern provider registers itself only when Applied Energistics 2 is present. It needs one channel on the ME network it is attached to.
 - CTM applies to Structura's own blocks (pipes, cables, panels, borders).
 - Weathering overlays and the node post are block-entity backed; very large numbers of them will cost tick time, same as any tile-heavy decoration mod.
 - Client and server versions must match — the mod uses its own network channel for overlays.

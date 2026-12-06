@@ -2,7 +2,7 @@
   {
     "modid": "structura",
     "name": "Structura",
-    "description": "115 block IDs (287 variants) of industrial, sci-fi and laboratory building materials with 64x procedurally generated textures: carbon fiber, brushed and polished steel, diamond plate, perforated and anodized panels, honeycomb hard-surface sets, 10 glass types, mech armour, cyberpunk and cleanroom sets, emissive light panels, hazard markings and decals, 12 self-connecting pipe/cable types and 8 weathering/graffiti overlays in 5 intensity levels. Ships labPBR normal (_n) and specular/emissive (_s) maps; PBR and glow need a labPBR shaderpack running under Angelica.",
+    "description": "120 block IDs of industrial, sci-fi and laboratory building materials with 64x procedurally generated textures: carbon fiber, brushed and polished steel, diamond plate, perforated and anodized panels, honeycomb hard-surface sets, 10 glass types, mech armour, cyberpunk and cleanroom sets, emissive light panels, hazard markings and decals, hemp decorative faces with raised and recessed triangle panels, configurable two-material custom panels, 12 self-connecting pipe/cable types and 8 weathering/graffiti overlays in 5 intensity levels. Ships labPBR normal (_n) and specular/emissive (_s) maps; PBR and glow need a labPBR shaderpack running under Angelica.",
     "version": "${modVersion}",
     "mcversion": "1.7.10",
     "authorList": ["ImgoodWK"],

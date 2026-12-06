@@ -9,8 +9,18 @@ pluginManagement {
                 includeGroupByRegex("com\\.gtnewhorizons\\..+")
             }
         }
-        // If you are building from mainland China and the first sync is slow,
-        // add a mirror (e.g. maven.aliyun.com) here — before gradlePluginPortal().
+        // Aliyun mirrors come before the official portal: from mainland China
+        // plugins.gradle.org is around 90 KB/s while the mirror is ~3.7 MB/s, and the
+        // first sync pulls a few hundred MB of plugin classes. Groups the mirror does
+        // not carry simply fall through to the official repositories below.
+        maven {
+            name = "Aliyun Gradle Plugin"
+            url = uri("https://maven.aliyun.com/repository/gradle-plugin")
+        }
+        maven {
+            name = "Aliyun Public"
+            url = uri("https://maven.aliyun.com/repository/public")
+        }
         gradlePluginPortal()
         mavenCentral()
         mavenLocal()

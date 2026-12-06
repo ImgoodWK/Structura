@@ -314,3 +314,39 @@ structura.copy.modeset=粘贴范围：%s
 structura.copy.cancel=已取消待配对的角
 structura.tooltip.mark.readout=已应用 · %s
 tile.structura.node_post.name=节点桩
+
+# ---- 0.73.0 构筑原坯 / 凿子 ----
+tile.structura.base_blank.name=构筑原坯
+structura.tooltip.base=放进凿子（Chisel）里能凿成同组的其它形态；凿错了也能凿回来
+
+# ---- 0.74.0 汉麻混凝土装饰面 / 扳手 ----
+tile.structura.hemp_base.name=汉麻混凝土料坯
+tile.structura.hemp_face.out.name=汉麻装饰板·双凸
+tile.structura.hemp_face.in.name=汉麻装饰板·双凹
+tile.structura.hemp_face.mix.name=汉麻装饰板·一凸一凹
+tile.structura.hemp_face_inv.out.name=汉麻装饰板·双凸（反色）
+tile.structura.hemp_face_inv.in.name=汉麻装饰板·双凹（反色）
+tile.structura.hemp_face_inv.mix.name=汉麻装饰板·一凸一凹（反色）
+tile.structura.hemp_face_bold.out.name=汉麻装饰板·双凸（粗框）
+tile.structura.hemp_face_bold.in.name=汉麻装饰板·双凹（粗框）
+tile.structura.hemp_face_bold.mix.name=汉麻装饰板·一凸一凹（粗框）
+tile.structura.hemp_face_bold_inv.out.name=汉麻装饰板·双凸（粗框·反色）
+tile.structura.hemp_face_bold_inv.in.name=汉麻装饰板·双凹（粗框·反色）
+tile.structura.hemp_face_bold_inv.mix.name=汉麻装饰板·一凸一凹（粗框·反色）
+tile.structura.hemp_face_round.out.name=汉麻装饰板·双凸（圆角）
+tile.structura.hemp_face_round.in.name=汉麻装饰板·双凹（圆角）
+tile.structura.hemp_face_round.mix.name=汉麻装饰板·一凸一凹（圆角）
+tile.structura.hemp_face_round_inv.out.name=汉麻装饰板·双凸（圆角·反色）
+tile.structura.hemp_face_round_inv.in.name=汉麻装饰板·双凹（圆角·反色）
+tile.structura.hemp_face_round_inv.mix.name=汉麻装饰板·一凸一凹（圆角·反色）
+item.structura.wrench.name=构筑扳手
+structura.tooltip.rotatable=扳手右键可转向（GTNH 的扳手也认）
+
+# ---- 定制装饰板（0.76.0）----
+tile.structura.custom_panel.name=定制装饰板
+container.structura.custom_panel=定制装饰板
+tooltip.structura.panel.hint=右键方块打开面板：两格各放一种方块，可单独勾发光
+tile.structura.panel_fabricator.name=装饰板合成台
+container.structura.fabricator=装饰板合成台
+tile.structura.panel_patterns.name=装饰板样板供应器
+container.structura.panel_patterns=装饰板样板供应器
