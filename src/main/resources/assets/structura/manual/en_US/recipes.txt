@@ -1,0 +1,13 @@
+= Recipes
+# Construction Blank x16
+Sand, gravel and clay balls in a 3x3 ring, hollow centre.
+# Hemp Blank x2
+White hempcrete plus a Construction Blank, shapeless.
+# Custom Panel x4
+One blank plus one glass, shapeless.
+# Panel Fabricator
+Iron, redstone and pistons around a blank.
+# This Manual
+Four blanks around a glass.
+# Node Posts
+64 per craft, all sharing a group id. Refill: one post plus two iron gives eight.

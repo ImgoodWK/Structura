@@ -1,0 +1,8 @@
+= Fabricator and Automation
+# Four slots
+Slot 0 is the target and is never consumed; slots 1 and 2 are inputs; slot 3 is output. Put a sample panel in slot 0, two materials in 1 and 2, and the output copies the sample.
+# Why the target survives
+It is a template. Consuming it would consume the reference.
+# AE pattern provider
+With AE2 installed the fabricator also acts as a pattern provider, and pattern changes notify the network. Without AE2 it simply does not exist.
+> Output matching compares item and NBT, not stack size, so a stack of two never deadlocks the slot.

@@ -1,0 +1,11 @@
+= What This Is
+This mod does not add ores or machines. It adds building surfaces: ways to make the blocks you already have look like a real building.
+# Three layers
+- Materials: 128 blocks. Metals, stone, glass, honeycomb, conduits, trims, facades, floor markings.
+- Decoration: any decorated block can be tinted, edged, weathered, outlined or lit.
+- Carving: an inset pattern on a single face, with three bands: outer surface, transition ring, inner area.
+# Not a resource pack
+A resource pack repaints everything at once. Here every block is its own state: one wall can have frosted glass here, a bright edge there, a hazard stripe two blocks down.
+All decoration data lives in the tile entity, so it survives chunk reloads and follows the block.
+@ carbon_fiber,glass_cyber_neon,honeycomb_black,marble,cable_power,trim_base
+> Gallery icons are real items. Hover one to see its name and a one-line note.

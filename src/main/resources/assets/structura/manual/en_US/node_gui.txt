@@ -1,0 +1,12 @@
+= Node Panel
+Empty-hand right-click a post. The top row shows sequence, valid count and baseline; it comes from the server because one post cannot see the whole group.
+# Page 1 Route
+Height mode (fixed / free), routing (straight / right-angle / sag), line style (stripe, dual, dashed, double rail, light band, arrow, none), position (top / middle / bottom), height trim (1/32 block steps, plus or minus 0.5; this moves the line), line width, brightness, opacity, loop, numbering.
+Three toggles: always lit, hide model, node light.
+Shaft height has three steps: short, default, tall. Only the shaft length changes. Base, cap, lamp ring and every cross-section stay the same width.
+# Page 2 Colour
+Five targets: A, B, node, ring, text. Pick a target, then an eight-colour palette or the RGB box. Auto on the ring is cyan when valid and red when the group has a problem.
+# Page 3 Decoration
+Single or double line with four spacings, text plate, scroll direction, speed, eight font sizes, separator.
+# Footer
+Split into new group, renumber, done. Renumber fixes broken sequences after removing a post from the middle.

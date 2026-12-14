@@ -1,0 +1,9 @@
+= Blanks and Chisels
+# The blank
+Sand, gravel and clay balls in a ring, 16 per craft. It is a plain grey block and the only material with a hard recipe.
+Writing 141 recipes would turn the recipe book into a wall, and every new material would need another entry.
+# Chisel groups
+With Chisel installed the blank joins two groups: Construction Blanks (the eightysomething materials) and Hemp. Left-click cycles, right-click takes.
+# Without Chisel
+The blank stays a plain block. The mod does not ship a chisel; install Chisel.
+> Hempcrete belongs to Chisel. We did not steal its group: white hempcrete plus a blank gives a Hemp Blank, which is entry zero of our own hemp group.

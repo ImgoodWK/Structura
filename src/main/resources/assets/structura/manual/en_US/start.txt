@@ -1,0 +1,12 @@
+= Three Minutes In
+# 1 Get stock
+Craft Construction Blank from sand, gravel and clay balls, 16 at a time. Every material comes out of it.
+# 2 Chisel
+With Chisel installed, right-click the blank with a chisel and pick a material.
+# 3 Dye
+Right-click a block with the Edge Light Wand to open the Dye Table. Pick colour, edge and wear. Closing it saves.
+# 4 Spread
+Sneak right-click air to cycle range (3x3 up to whole patch); sneak right-click a block to spread its decoration.
+# 5 Carve
+Right-click a face with the Carving Tool to inset a pattern.
+! In world there are only right-click and sneak right-click. No hotkeys. Turn pages with left/right arrows, scroll with the wheel.

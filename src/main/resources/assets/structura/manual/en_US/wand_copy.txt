@@ -1,0 +1,9 @@
+= Copy Wand
+Copies the whole decoration: colour, edge, strength, motion, redstone, wear, position, marking.
+- Right-click: copy this block; in plane or cube mode this is corner one.
+- Sneak right-click: paste.
+- Right-click air: cycle range, single / diagonal plane / diagonal cube.
+- Sneak right-click air: cancel an unpaired corner.
+! At most 8192 blocks, 40 block reach. Over that the chat says the range is too big instead of silently doing half.
+Blocks without a decoration host are skipped and counted, so brushing over glass or machines is safe.
+@ copy_wand|Copies configuration, not blocks.

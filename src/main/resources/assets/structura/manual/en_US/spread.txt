@@ -1,0 +1,6 @@
+= Spreading
+Sneak right-click air cycles five ranges: 3x3, 5x5, 7x7, 9x9, whole patch. Default 5x5.
+Sneak right-click a block pushes its decoration out. What travels depends on wear:
+- With wear: only the wear spreads, strongest at the centre and thinning outward.
+- Without wear: the whole decoration fills the connected same blocks.
+> Range is client-side only and resets to 5x5 after restarting. The item tooltip always shows the current tier.

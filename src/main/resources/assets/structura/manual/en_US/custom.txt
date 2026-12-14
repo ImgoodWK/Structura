@@ -1,0 +1,8 @@
+= Custom Panels
+An empty panel whose look you fill in: two materials, which face, and orientation, all chosen in the panel.
+Cheap on purpose: one blank plus one glass gives four. You will iterate on colours, so expensive materials would stop you trying.
+# Why a chisel will not touch it
+It needs a tile entity to store its look, and Chisel skips blocks with tile entities to avoid wiping container data.
+# Where it fits
+The diagonal split is itself the decoration: one half bright, one half dark. Good for machine shells and floor zoning.
+> Pairing two mirrored panels gives diamonds and chevrons.

@@ -1,0 +1,11 @@
+= Edges and Connectivity
+# Only the contour
+Edges are decided per screen edge: if the neighbour across that edge carries the same decoration, the edge is skipped. A finished wall therefore has lines only around the outside.
+# Corner style
+Corner draws only the four corners, so a whole patch is left with marks at the contour turns, like angle brackets.
+# Inner
+Inner is not an inverted mask. It asks per edge: the neighbour is empty AND that empty block has lines on all four sides. Regions larger than one block are not guessed at.
+# Boundaries
+- Clear removes tint, edge, strength, motion, redstone, wear and line position, but not markings or carving.
+- Scrolling the hotbar closes the panel; that is the server validating interaction every tick.
+- Breaking the block drops the decoration with it.

@@ -1,0 +1,7 @@
+= Edge Light Wand
+The entry point to the whole decoration system. It changes nothing by itself.
+- Right-click a block: open the Dye Table.
+- Sneak right-click a block: spread.
+- Sneak right-click air: cycle spread range, 3x3 to whole patch.
+@ light_wand|No durability, no charging.
+> Clear moved into the Dye Table. The sneak right-click slot went to spreading, which you do far more often.

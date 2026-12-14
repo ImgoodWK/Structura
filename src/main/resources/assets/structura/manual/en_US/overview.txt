@@ -1,0 +1,9 @@
+= Decoration
+Each decorated block carries five 32-bit words: tint and edge, motion and redstone, wear, film, position. All of it lives in the tile entity.
+# Where data lives
+- Tile entity: colour, edge, strength, motion, redstone, wear, line position, marking.
+- Item NBT: carving tool settings and consumables, node group ids.
+# What can be decorated
+This mod's materials, seamless panels, frames, trims, facades, seam panels, hemp faces, shape blocks, honeycomb plates, cables, custom panels, and ArchitectureCraft shapes.
+! Glass, machines and vanilla stone will refuse and tell you the block has no decoration data.
+> Decoration follows the block: chiselling a block into another material keeps the decoration in place.

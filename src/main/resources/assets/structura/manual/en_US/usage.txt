@@ -1,0 +1,11 @@
+= Carving in Practice
+# Panel
+Right-click air. Three settings (shape, transition, ring source) plus four consumable slots. Right-click a slot to make it the current material; left-click still picks up and places.
+# Carve
+Right-click one face to carve with the current settings; the inner area takes the current slot's material. Sneak right-click the same face to clear it.
+# Settings
+- Shape: rounded or square.
+- Transition: vertical slope or bevel.
+- Ring source: sample from the outer surface, or from the inner material.
+# Consumables
+One per carve, eight block reach. Settings live in the tool's NBT, so another tool starts fresh.

@@ -1,0 +1,9 @@
+= Carving Tool
+Splits one face into outer surface, transition ring and inner area, then fills the inner area with another material.
+- Right-click a face: carve it with the current settings.
+- Sneak right-click: clear that face and its material.
+- Right-click air: open the carving panel.
+- Right-click a slot in the panel: make that slot the current material.
+Eight block reach, one consumable per carve.
+! Since 0.81.0 the world only has right-click and sneak right-click.
+@ carve_tool|Each face keeps its own material.

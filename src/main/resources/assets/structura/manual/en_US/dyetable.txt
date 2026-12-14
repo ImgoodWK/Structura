@@ -1,0 +1,23 @@
+= The Dye Table
+Right-click any decorated host with the Edge Light Wand. Sections run top to bottom: colour, edge, line, motion, wear, marking, exact colour, breathing. Everything applies instantly; there is no OK button.
+# Tint mode
+- Glow tint: the body keeps its texture, only the edge is tinted and glows. Most common.
+- Full tint: body and edge together, for recolouring a material.
+> Strength zero is not "no colour". Once a colour is set the edge keeps a 45% brightness floor and 18% opacity. To remove an edge, switch style to None.
+# Seven edge styles
+None / Solid / Dashed / Double / Inset / Corner / Hazard.
+The first five derive their colour from the material's own shading: white walls get white edges, dark steel gets dark ones. Hazard is printed tape, and you supply both colours.
+# Line
+- Position: outer (default, joins with neighbours), centre, inner.
+- Width: standard / thin / thick / plate. Each width is a separate texture set, not a scale.
+- A and B swatches: click one to edit it. B only matters for hazard, so clicking B switches style to hazard.
+- Opacity: 100 / 62 / 37 / 19, hazard only.
+# Motion
+Still / Flow / Breathe / Sweep, speed 1 to 4. Under hazard this row becomes stripe animation.
+Redstone: signal drives brightness; Inverse: signal turns it off.
+# Wear
+None, rust, oil, dust, moss, water, cracks, graffiti, glow graffiti. The slider next to it sets strength 0 to 5.
+# Marking
+The bottom row is the Marking Wand's four modes: off / CTM / single / manual, using colour A.
+# Exact colour
+The input box takes 255,128,0 or #FF8000, applied to the selected swatch.

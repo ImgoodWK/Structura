@@ -1,0 +1,12 @@
+= Marking Wand
+Not the same as the Dye Table edge: that one styles the edge layer, this one paints a separate line on the surface. You can draw three sides, or only the outer contour of a whole wall.
+- Right-click a block: add an outline in the current mode.
+- Sneak right-click: clear this block's outline.
+- Right-click air: cycle presets (white standard / thin / thick, hazard yellow, red, black).
+- Sneak right-click air: cycle modes, CTM, single, manual, off.
+# Modes
+- CTM: connected outlines only draw the outer contour.
+- Single: every block draws its own full ring, good for grids and tile seams.
+- Manual: four edges toggled individually, top face only, read as north-up.
+> The line uses colour A. It is paint, it does not need a second colour state.
+@ mark_wand|No durability; the wand remembers its mode.

@@ -1,0 +1,14 @@
+= Compatibility and Trade-offs
+# Chisel
+Hempcrete stays in Chisel's group; we add a blank as a stepping stone. Blocks with tile entities cannot be chiselled.
+# Wrench
+Registered under craftingToolWrench, so GT wrenches work. Only blocks with declared facings respond.
+# AE2
+Loaded through reflection. Without AE2 nothing changes; with it you gain the pattern provider.
+# Shaders
+Textures ship labPBR _s and _n. Some shader packs ignore normals at default settings, so treat albedo as the source of truth for relief.
+# Known trade-offs
+- Opaque full blocks allow about 0.012 blocks of relief, so carving depth is shading.
+- Edge widths are four texture sets, not a continuous scale.
+- Animation frame index is global, so a light cannot chase around a ring.
+- Decoration lives in the tile entity and dies with the block.

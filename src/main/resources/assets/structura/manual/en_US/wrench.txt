@@ -1,0 +1,5 @@
+= Building Wrench
+One job: right-click a rotatable block to turn it to the next facing. Hemp faces and shape ramps accept it.
+- Registered under craftingToolWrench, so GT wrenches work too.
+- Only blocks with declared valid facings respond. No reaction is normal otherwise.
+@ wrench|No durability.

@@ -1,0 +1,3 @@
+= Block Gallery
+In registration order: metals, stone, glass, industrial, mech, cyberpunk, lab, animated, honeycomb, shapes, conduits, framed plates, seamless panels, trims, blends, seam panels, hemp, functional.
+Hover an icon for its name and a one-line note.

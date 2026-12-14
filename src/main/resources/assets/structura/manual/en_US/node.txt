@@ -1,0 +1,17 @@
+= Node Posts
+A post that occupies one block and holds a line. Posts in the same group connect automatically: corridor guidance, pipe routes, zone borders, equipment labels. It carries nothing; it is purely visual.
+# The post
+Base and cap use the dark structural colour. The four corner posts use the light node colour. The core is cyan. The cross-section of the base, posts, core, lamp ring and cap never changes.
+# Shaft height
+The bottom of the Route page has Shaft: short, default, tall. The whole group changes together. Only the shaft between the cone and the lamp ring grows or shrinks, and the waist band stays in the middle of that span. Base, cap and lamp ring keep their size, and the width does not change. Default matches the post from before this setting existed.
+Height trim is separate. It moves the line in steps of 1/32 block, not the post.
+# Placing
+- Right-click to place. It binds a group id, or joins the stack in your hand.
+- Empty-hand right-click opens the group panel; empty-hand sneak right-click removes it, and the drop keeps the group.
+# Group limits
+64 per craft, one stack. Refill: one post plus two iron gives eight.
+- At most 64 posts per group.
+- Maximum link distance between adjacent posts is 24 blocks.
+# The ring is a status light
+When the group is valid, the ring and the core are cyan. They turn red when the group has a problem: too far, illegal height, broken numbering, or full. A custom ring colour on the Colour page stops following that status. Turning Node light off draws the ring and the core as grey parts.
+! A post does not light nearby blocks. Always lit only keeps the line and the text from following world brightness.
