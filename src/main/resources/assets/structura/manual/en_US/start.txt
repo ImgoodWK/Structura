@@ -1,12 +1,10 @@
-= Three Minutes In
-# 1 Get stock
-Craft Construction Blank from sand, gravel and clay balls, 16 at a time. Every material comes out of it.
-# 2 Chisel
-With Chisel installed, right-click the blank with a chisel and pick a material.
-# 3 Dye
-Right-click a block with the Edge Light Wand to open the Dye Table. Pick colour, edge and wear. Closing it saves.
-# 4 Spread
-Sneak right-click air to cycle range (3x3 up to whole patch); sneak right-click a block to spread its decoration.
-# 5 Carve
-Right-click a face with the Carving Tool to inset a pattern.
-! In world there are only right-click and sneak right-click. No hotkeys. Turn pages with left/right arrows, scroll with the wheel.
+= Three minutes in
+# 1 Build a test wall
+Put sand in all four corners, gravel at the middle of each edge and a clay ball in the center. You get 16 Construction Blanks. Use Chisel to choose a material and build a 3×3 wall with room in front.
+# 2 Finish one block
+Right-click the center with the Edge Light Wand. Choose a color and edge, then close the Dye Table. Sneak and right-click air to set the range. Sneak and right-click the finished block to spread. If it has a wear mark, only the mark spreads.
+# 3 Label the wall
+Right-click air with the Carving Tool, select Text and type 7. Close the panel and right-click the wall. In Text mode, sneak and right-click that face to erase the letter.
+# 4 Add a brace
+With the tool in hand and menus closed, press Left Alt+W. Choose Truss B, set width to 1 and height to 3, then choose Save & use. Right-click the top left of the wall. The brace runs down from there.
+> Press Left Alt+W and choose Carve to return to lettering. If a shortcut does nothing, close menus and check the held tool.

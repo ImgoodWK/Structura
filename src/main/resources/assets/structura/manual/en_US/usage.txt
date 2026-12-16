@@ -1,11 +1,8 @@
-= Carving in Practice
-# Panel
-Right-click air. Three settings (shape, transition, ring source) plus four consumable slots. Right-click a slot to make it the current material; left-click still picks up and places.
-# Carve
-Right-click one face to carve with the current settings; the inner area takes the current slot's material. Sneak right-click the same face to clear it.
-# Settings
-- Shape: rounded or square.
-- Transition: vertical slope or bevel.
-- Ring source: sample from the outer surface, or from the inner material.
-# Consumables
-One per carve, eight block reach. Settings live in the tool's NBT, so another tool starts fresh.
+= Carving and lettering
+Right-click air to open the pen. Switching tabs changes what the pen does in the world.
+# Shapes
+Choose the outline, transition, radius, mask, separation, relief and glow. Right-click one of the four slots to select its material. Right-click a face to carve. Sneak and right-click to clear that face's shape.
+# Text
+Type or paste text. Use the same linked glyph across a filled rectangle to make a large letter. Use up to 64 blocks in total, including 1×64 strips. A gap or extra cell can break the rectangle. Sneak and right-click in Text mode to remove lettering.
+# Materials
+Reach is 8 blocks. In survival, assigning a new fill consumes one block. Reusing the same fill or applying text costs nothing. With an empty slot, the pen keeps the old fill or uses the surface.

@@ -1,0 +1,9 @@
+= Search & save
+# Find a passage
+Click the header or press Ctrl+F. Type or paste with Ctrl+V. The counter shows matching pages. Enter advances and Shift+Enter goes back. Esc leaves the field. Press Esc again to close.
+- Click a chapter to expand it, then a title to read. Scroll over the index or the page. Left and Right turn pages. Home and End jump to the top and bottom.
+- Gallery searches include display names, short registry names and descriptions. Try a shorter term if nothing matches.
+# Return to a page
+- Ctrl+B or the brackets below toggle a bookmark. A star marks a saved page. B cycles through bookmarks in book order.
+- R cycles through the last 8 distinct pages. Backspace retraces up to 32 visits. H opens this guide.
+> Closing the book saves your page, recent list, bookmarks and history locally across worlds and languages. Search terms stay out of the file.

@@ -1,5 +1,9 @@
 # Structura
 
+**0.93.0-dev** · [中文手册](docs/manual/0.93.0-dev/zh_CN.md) · [English manual](docs/manual/0.93.0-dev/en_US.md)
+
+These guides cover the development build. The source version on this branch is 0.76.11. [Earlier manual resources](https://github.com/ImgoodWK/Structura/tree/ec78efc084c4bd14726b62f4ff659c0ef6fa3a0b/src/main/resources/assets/structura/manual) remain available.
+
 **HD building materials for Minecraft 1.7.10 — 120 blocks, procedurally generated 64× textures with labPBR normals, emissive lighting, self-connecting pipes and configurable decorative panels.**
 
 Structura is a decoration-first mod: no machines, no progression, just surfaces. Every texture is generated from code, so the whole set shares one lighting model — metal reads as metal, glass reads as glass, and emissive panels actually light up under a PBR shaderpack.

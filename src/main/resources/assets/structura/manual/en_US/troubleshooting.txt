@@ -1,0 +1,11 @@
+= Troubleshooting
+# Save is disabled
+Check area and materials. An 8×8 plan fits the 64-block limit. An 8×9 plan exceeds it. If a truss is too crowded, reduce Sections, then narrow the side beams or brace. Give at least one visible region a material.
+# Nothing appears
+Move within 8 blocks of the anchor. Check build permission, move entities aside and clear the layer in front, including grass and snow. Armor and yard markings need backing. Check that the selected tool slots contain usable blocks.
+# Wrong direction or finish
+Start at the top left on walls and the northwest corner on floors. A quarter turn swaps width and height. Copied designs refer to slot numbers. Check the current blocks and variants in those slots.
+# Refund failed
+Return to the starting point in the original dimension. Empty the original slots or leave space in matching stacks. Disconnecting, changing tools, breaking a cell or editing the group can prevent undo.
+# No status reading
+Aim the tool at the text. A question mark means no valid reading. Zero means a valid off state. Test the face with a redstone level first. Check the source and the device directly behind the block, then rewrite the text after changing sources.

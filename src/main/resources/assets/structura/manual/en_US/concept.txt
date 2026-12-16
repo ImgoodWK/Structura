@@ -1,11 +1,7 @@
-= Carving
-Carving does not change the block. It lays a thin patch on one face, lifted 1.6 mm along the normal, so collision, light and neighbours are untouched.
-# Three bands
-- Outer surface: the rim, still the original material.
-- Transition ring: the slope between rim and inner area. This is what reads as concave or convex.
-- Inner area: the middle, filled with another material.
-# Reading depth
-Dark on the outer rim means concave. Dark on the inner rim means convex. That is the only rule to remember.
-Brightness runs 0.5 at the rim to 0.86 inside the ring, 1.0 in the inner area.
-@ carbon_fiber,glass_cyber_neon,marble|Same shape, different inner material.
-> A full opaque block can only take about 0.012 blocks of geometric relief, so depth is mostly shading; geometry only supplies the corner outline.
+= Carving or building
+# Carve an existing face
+A regular carving affects the selected face. The rim keeps the original surface, a sloped transition leads inward and your chosen material fills the center. Try a light shell with a dark center and compare recessed and raised profiles.
+@ carbon_fiber,glass_cyber_neon,marble|Try the same outline with a different fill.
+> Depth on full blocks relies mainly on shading. Choose regular carving to keep a passage clear.
+# Add a truss
+Hold the Carving Tool and press Left Alt+W to open Design. Multi-block pieces need extra space. Use them for open trusses, armor or floor markings. Components and regular carvings have separate undo controls.

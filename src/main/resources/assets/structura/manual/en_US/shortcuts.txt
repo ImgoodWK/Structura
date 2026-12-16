@@ -1,0 +1,13 @@
+= Carving shortcuts
+Close menus and hold the Carving Tool. Hold Left Alt for the single keys below. Add Left Shift to cycle settings backwards.
+# Builds and areas
+- W opens Design. P samples a carved face, L toggles the sampling lock, B edits an area and X cancels the selection.
+- U scans a blueprint, I places it and T replaces a theme. Left Shift+T starts an admin color swap. Check the scope before confirming.
+- Comma cycles weathering brushes. Apply with O. Period cycles trims. Apply with N.
+# Shapes, lettering and signals
+- G changes profile, R rotation, M mirror, D depth, K rim and H glow.
+- F changes font, J margin, A alignment, V layout, C custom color and S signal source.
+# Save and restore
+- Left Alt+Left Shift+arrow saves a preset. Left Alt+arrow recalls one. Up, Right, Down and Left map to slots 1 through 4.
+- Ctrl+Z undoes regular edits. Ctrl+Y redoes them. Undo components in Design.
+> H alone in the book opens navigation help. Left Alt+H in the world adjusts glow.

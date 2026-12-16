@@ -1,9 +1,8 @@
 = Decoration
-Each decorated block carries five 32-bit words: tint and edge, motion and redstone, wear, film, position. All of it lives in the tile entity.
-# Where data lives
-- Tile entity: colour, edge, strength, motion, redstone, wear, line position, marking.
-- Item NBT: carving tool settings and consumables, node group ids.
-# What can be decorated
-This mod's materials, seamless panels, frames, trims, facades, seam panels, hemp faces, shape blocks, honeycomb plates, cables, custom panels, and ArchitectureCraft shapes.
-! Glass, machines and vanilla stone will refuse and tell you the block has no decoration data.
-> Decoration follows the block: chiselling a block into another material keeps the decoration in place.
+# One block or one face
+Open the Dye Table with the Edge Light Wand to set color, edges, animation, wear and markings. The Carving Tool adds shapes and lettering to individual faces. Try a common finish across a wall, then label each bay.
+# Test a sample
+Right-click a building block with the Edge Light Wand. If the Dye Table opens, the block supports decoration. A similar-looking block from another mod may lack decoration data.
+- Check the range before spreading. A source with a wear mark spreads only the mark.
+- Switch to the Carving Tool and right-click air to choose Text. If the tool still places components, press Left Alt+W and choose Carve.
+! Decorations live on the tile entity. Copy designs before dismantling. A dropped item may lose the finish.

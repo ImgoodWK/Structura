@@ -1,6 +1,10 @@
 = Compatibility and Trade-offs
 # Chisel
 Hempcrete stays in Chisel's group; we add a blank as a stepping stone. Blocks with tile entities cannot be chiselled.
+# Components and external blocks
+Design includes trusses, armor and yard markings. Keep the relevant mods installed if you use their materials. The Beiling example world also contains native Chisel and ArchitectureCraft blocks.
+# Device status
+GT, AE2 and OC readings require a device with the corresponding interface. Tests with real GT and OC devices are pending.
 # Wrench
 Registered under craftingToolWrench, so GT wrenches work. Only blocks with declared facings respond.
 # AE2

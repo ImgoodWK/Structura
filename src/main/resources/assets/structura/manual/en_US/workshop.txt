@@ -1,0 +1,11 @@
+= Workshop · Wayfinding wall
+# Try one block
+Build a 4×3 concrete wall. Put carbon fiber in your pen and right-click its slot. Choose a rounded shape. Aim at the wall to preview the fill, face and stock on the left. Right-click once.
+# Fill the rectangle
+Left Alt+P samples a design. Left Alt+L locks shape settings while sampling. Use Left Alt+B on opposite corners, check the cost and repeat on the second corner to commit. Left Alt+X cancels. Stay within 8 blocks of every cell. Limit 64 cells and 60 seconds.
+! Ctrl+Z undoes and Ctrl+Y redoes up to 16 steps. Materials are not refunded. Changes by other players block restoration.
+# Add a label
+Enter A-01 in Text, select queue and disable linking. Apply across four blocks from left to right. Left Alt+Left Shift+arrow saves settings. Left Alt+arrow recalls. Each arrow stores one preset including the slot number, never items.
+# Refine the cut
+Hold Left Alt and use G for profile, R for rotation, M for mirror, D for depth, K for rim and H for light. Add Left Shift to cycle backwards. Special profiles work per cell. Rims cost no extra material. Physical depth affects geometric relief only.
+> Press H in the book for navigation and bookmarks.

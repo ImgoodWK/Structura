@@ -21,3 +21,5 @@ None, rust, oil, dust, moss, water, cracks, graffiti, glow graffiti. The slider 
 The bottom row is the Marking Wand's four modes: off / CTM / single / manual, using colour A.
 # Exact colour
 The input box takes 255,128,0 or #FF8000, applied to the selected swatch.
+# Favorite colors
+Copy and paste color values. Six recent and six saved colors persist locally. Click the top tabs to switch on narrow screens. Both panels appear together on wide screens.

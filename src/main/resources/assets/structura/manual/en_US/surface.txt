@@ -1,0 +1,6 @@
+= Weathering and trim
+# Build an old factory wall
+Leave a window opening in old factory panels. Add a steel frame and brace, then rotate with the wrench. Heavy industry, cleanroom, server room, modern and old factory each offer eight panels. Observation and glass panels are solid decorations.
+- Hold the pen and use Left Alt+comma to select environmental aging. Use Left Alt+O on opposite corners. Check the preview and repeat at the second corner. Try edge wear, layered marks or weld repairs.
+- Left Alt+period selects smart trim. Use Left Alt+N on both corners and confirm as above. Check doorways, glass and open edges. You can also choose a baseboard or light channel.
+! Trim checks the chosen face but writes whole-block markings. Erasing also affects the block. Try one cell first. Left Alt+X cancels a selection.

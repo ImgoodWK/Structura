@@ -1,13 +1,15 @@
 = Recipes
-# Construction Blank x16
-Sand, gravel and clay balls in a 3x3 ring, hollow centre.
-# Hemp Blank x2
-White hempcrete plus a Construction Blank, shapeless.
-# Custom Panel x4
-One blank plus one glass, shapeless.
+# Construction Blank ×16
+- Top and bottom rows each take sand, gravel, sand.
+- The middle row takes gravel, a clay ball, gravel.
+# Structura Manual
+Put glass in the center and a Construction Blank on each of its four sides. Leave the corners empty.
+# Shapeless recipes
+- One Construction Blank and one white hempcrete make two Hempcrete Blanks.
+- One Construction Blank and one glass make four Custom Panels.
 # Panel Fabricator
-Iron, redstone and pistons around a blank.
-# This Manual
-Four blanks around a glass.
+- Top and bottom rows each take an iron ingot, redstone, an iron ingot.
+- The middle row takes a piston, a Construction Blank and a piston.
 # Node Posts
-64 per craft, all sharing a group id. Refill: one post plus two iron gives eight.
+Place glowstone dust in the center, redstone directly below and iron ingots in all seven remaining slots. A batch gives 64 posts with the same group ID. Combine a post with two iron ingots for eight.
+> Check NEI if your modpack changes a recipe.

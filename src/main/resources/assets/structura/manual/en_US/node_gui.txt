@@ -10,3 +10,12 @@ Five targets: A, B, node, ring, text. Pick a target, then an eight-colour palett
 Single or double line with four spacings, text plate, scroll direction, speed, eight font sizes, separator.
 # Footer
 Split into new group, renumber, done. Renumber fixes broken sequences after removing a post from the middle.
+On Colors, Ctrl+C copies the current color and Ctrl+V pastes RGB or HEX. Select Ring and Auto to restore status colors.
+! Check the footer for faults. Click Split group or Reorder twice within four seconds to confirm.
+# Reuse a style
+Select Fade on Lines and set A and B on Colors. On Signs, Pulse adds a moving highlight. Speeds range from 1 to 4.
+Copy a style, open another group and choose Apply style. Labels and colors are included. The target keeps its loop and height mode. Choose Power, Logistics, Cooling or Walkway for a preset. Undo the last style application before closing the panel.
+# Manage branches
+Name the group. Check the straight-line anchor total and first fault. At the start node, pin the segment to keep its current style and A/B colors. Select group inheritance to follow the group again.
+- Choose an in-range node in this group without a direct connection and connect. Each start allows one extra branch. Unlink removes it.
+- Enable redstone control and power the start node. Cutting power hides its outgoing lines while leaving posts and other nodes in place.

@@ -1,0 +1,11 @@
+= Labels, decals and status
+# Number a rack
+In Text, enter RACK-##. Use Left Alt+V for horizontal layout. With Left Alt+B select seven columns and three rows from the top left, then confirm. Each row gets a number. For two different lines try A|B. Queue mode treats the separator literally.
+- Left Alt with F, J or A changes dot style, margin or alignment. C toggles custom color. In Text, Ctrl+Shift+V pastes #RRGGBB or R,G,B. Ctrl+Shift+C copies.
+# Make a monochrome decal
+Open the decal editor in advanced text settings. Choose 16 or 32 dots before drawing an arrow. Undo a stroke, save the stamp and try it on one block.
+# A one-block status display
+Place a carvable block directly in front of the device and write on the outward face. If the lettering faces south, the device belongs one block north of the sign block. Leave no gap or cable between them.
+- Hold the tool and use Left Alt+S to select a source, then rewrite the character. GT active reads machine activity, AE2 online reads node activity and OC running reads the host.
+- Test Level 0-F with a lever powering the sign block. F means 15. Redstone uses incoming power at the block. Device modes sample only the block directly behind the written face.
+> Aim the tool at the face to check the reading. Active gives 15, inactive gives 0 and a question mark means no reading. Choose Fixed and write again to stop tracking.
