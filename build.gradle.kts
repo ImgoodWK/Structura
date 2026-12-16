@@ -9,6 +9,14 @@ plugins {
 //   ./gradlew build      -> build/libs/structura-<version>.jar
 //   ./gradlew runClient  -> dev client with Angelica + NEI
 
+// Bundle the live anchor protocol and local client with the mod. No Python runtime is needed by Forge.
+tasks.named<ProcessResources>("processResources") {
+    from("tools/anchor") {
+        include("agent.py", "README.md", "beam.json", "pavilion.json")
+        into("assets/structura/agent")
+    }
+}
+
 sourceSets {
     main {
         java {

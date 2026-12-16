@@ -1,0 +1,33 @@
+{
+  "ops": [
+    {"op":"fill","from":[1,0,1],"to":[1,3,1],"block":"chisel:hempcrete","meta":0},
+    {"op":"fill","from":[1,0,7],"to":[1,3,7],"block":"chisel:hempcrete","meta":0},
+    {"op":"fill","from":[7,0,1],"to":[7,3,1],"block":"chisel:hempcrete","meta":0},
+    {"op":"fill","from":[7,0,7],"to":[7,3,7],"block":"chisel:hempcrete","meta":0},
+    {"op":"fill","from":[2,3,1],"to":[6,3,1],"block":"structura:structura_brushed_steel","meta":0},
+    {"op":"fill","from":[2,3,7],"to":[6,3,7],"block":"structura:structura_brushed_steel","meta":0},
+    {"op":"fill","from":[1,3,2],"to":[1,3,6],"block":"structura:structura_brushed_steel","meta":0},
+    {"op":"fill","from":[7,3,2],"to":[7,3,6],"block":"structura:structura_brushed_steel","meta":0},
+    {"op":"fill","from":[2,3,2],"to":[2,3,6],"block":"structura:structura_light_panel","meta":0},
+    {"op":"fill","from":[6,3,2],"to":[6,3,6],"block":"structura:structura_light_panel","meta":0},
+    {"op":"slope","from":[0,4,0],"rise":"east","length":4,"block":"chisel:hempcrete","meta":15},
+    {"op":"slope","from":[8,4,0],"rise":"west","length":4,"block":"chisel:hempcrete","meta":15},
+    {"op":"slope","from":[0,4,1],"rise":"east","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[8,4,1],"rise":"west","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[0,4,2],"rise":"east","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[8,4,2],"rise":"west","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[0,4,3],"rise":"east","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[8,4,3],"rise":"west","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[0,4,4],"rise":"east","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[8,4,4],"rise":"west","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[0,4,5],"rise":"east","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[8,4,5],"rise":"west","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[0,4,6],"rise":"east","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[8,4,6],"rise":"west","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[0,4,7],"rise":"east","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[8,4,7],"rise":"west","length":4,"block":"chisel:hempcrete","meta":8},
+    {"op":"slope","from":[0,4,8],"rise":"east","length":4,"block":"chisel:hempcrete","meta":15},
+    {"op":"slope","from":[8,4,8],"rise":"west","length":4,"block":"chisel:hempcrete","meta":15},
+    {"op":"fill","from":[4,7,0],"to":[4,7,8],"block":"chisel:hempcrete","meta":7}
+  ]
+}

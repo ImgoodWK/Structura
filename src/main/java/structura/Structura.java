@@ -84,7 +84,8 @@ public class Structura {
      * 字段由构建脚本按 {@code OUT_VER} 注入。0.23.0 就因为这里忘了改，
      * FML 日志一直报 0.15.2，排查时被骗过两次。
      */
-    public static final String VERSION = "0.76.11";
+    public static final String VERSION = "0.76.11-anchor-dev";
+    private final structura.agent.AgentBridge agent = new structura.agent.AgentBridge();
 
     public static CreativeTabs TAB;
 
@@ -776,9 +777,21 @@ public class Structura {
         // ---- 工具：配置复制笔（复制一格的装饰配置，按单格/对角平面/对角立方体刷出去）----
         GameRegistry.registerItem(new ItemCopyWand("copy_wand"), "copy_wand");
 
+        // Append only. Old saves must keep their original block registration order.
+        Block anchor = new structura.agent.AnchorBlock(agent);
+        GameRegistry.registerBlock(anchor, structura.agent.AnchorBlock.Item.class, MODID + "_agent_anchor");
+        GameRegistry.addShapelessRecipe(new net.minecraft.item.ItemStack(anchor, 2),
+                BASE, BASE, net.minecraft.init.Items.compass, net.minecraft.init.Items.redstone);
+        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(agent);
+
         if (event.getSide() == Side.CLIENT) {
             StructuraClient.init();
         }
+    }
+
+    @Mod.EventHandler
+    public void stopAgent(cpw.mods.fml.common.event.FMLServerStoppingEvent event) {
+        agent.close();
     }
 
     /**

@@ -2,6 +2,14 @@
 
 All notable changes to Structura are documented here.
 
+## 0.76.11-anchor-dev
+
+- Added an AI Anchor to the public 0.76.11 source. Select a point or two opposite corners in a running single-player world.
+- Added local surveys, a material palette, plan previews, bounded placement and undo. Survival builds consume matching finished items.
+- Added optional ArchitectureCraft roof wedges and continuous beams in four directions, with upper and lower orientations.
+- Bundled the Python client, protocol guide, and two example plans in `assets/structura/agent/`. See the [usage guide](tools/anchor/README.md) before enabling the interface.
+- Offline validation only. The full 0.94.0-dev content set is separate.
+
 ## 0.76.11 — decorative faces, configurable panels, optional AE2
 
 120 block IDs (up from 115). Everything from 0.72.29 still works the same; this release adds the

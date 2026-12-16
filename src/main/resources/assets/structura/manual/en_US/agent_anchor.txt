@@ -1,0 +1,15 @@
+= AI anchors and live building
+@agent_anchor|Craft two anchors with two Construction Blanks, one compass and one redstone dust in any arrangement.
+# Select a site in single-player
+- Right-click with an empty hand to set A. The local assistant can work within 16 blocks on each axis. The default survey extends 6 blocks each way.
+- Sneak-right-click a second anchor empty-handed to set B. The two opposite corners define an inclusive box in either order. A stays the origin. Both anchors are protected.
+- Sneak-right-click A to disconnect. Reselecting, breaking or unloading an anchor, switching dimensions or leaving ends the session and clears undo history. Select again when you return.
+# Ask a local assistant
+> “Check the anchor for lava, mobs and dark spots.” Or “Build a six-step white hempcrete beam rising east from just above A.”
+Keep the game running. F3+P toggles pausing on focus loss. Use an assistant with access to the save's structura-agent folder. The mod sends no chat or world data over the network.
+! Allow only trusted local tools. Builds fill loaded air cells only. Creative is free. Survival uses finished items in your inventory. Preview first and check shortages. Each batch fits 512 cells. Remove later attachments such as torches before undoing up to 16 batches in reverse order. Changed cells or a full inventory can prevent undo.
+# ArchitectureCraft slopes and beams
+- Cut plain Roof Tiles at the sawbench. A slope uses one per step, a continuous beam uses two. Avoid renamed items and secondary materials.
+- Specify the uphill direction. East is +X, west -X, south +Z and north -Z. Each step rises one block. A lower wedge is solid below the slope. An upper wedge is solid above it. A beam pairs an upper wedge below a lower wedge.
+- The Beiling palette uses Chisel hempcrete with metadata 0, 8, 7 and 15 for white, light gray, gray and black. Light with Structura white panels. Neonite is decorative.
+> Without ArchitectureCraft, surveys and full-block drawings still work. Wedges require the mod.

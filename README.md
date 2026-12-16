@@ -1,10 +1,26 @@
 # Structura
 
-**0.93.0-dev** · [中文手册](docs/manual/0.93.0-dev/zh_CN.md) · [English manual](docs/manual/0.93.0-dev/en_US.md)
+**0.76.11-anchor-dev** · [AI 定位与实时施工](tools/anchor/README.md) · [AI Anchor guide](src/main/resources/assets/structura/manual/en_US/agent_anchor.txt) · [Local client](tools/anchor/agent.py)
 
-These guides cover the development build. The source version on this branch is 0.76.11. [Earlier manual resources](https://github.com/ImgoodWK/Structura/tree/ec78efc084c4bd14726b62f4ff659c0ef6fa3a0b/src/main/resources/assets/structura/manual) remain available.
+This branch brings the AI Anchor from 0.94.0-dev to the 0.76.11 public source. It has fewer blocks than the full development build. Keep worlds created with newer content on their matching mod version.
 
-**HD building materials for Minecraft 1.7.10 — 120 blocks, procedurally generated 64× textures with labPBR normals, emissive lighting, self-connecting pipes and configurable decorative panels.**
+The [中文手册](docs/manual/0.93.0-dev/zh_CN.md) and [English manual](docs/manual/0.93.0-dev/en_US.md) cover the separate 0.93.0-dev build. [Earlier manual resources](https://github.com/ImgoodWK/Structura/tree/ec78efc084c4bd14726b62f4ff659c0ef6fa3a0b/src/main/resources/assets/structura/manual) remain available.
+
+## AI Anchor
+
+Craft two anchors with two Construction Blanks, a compass and redstone dust. In single-player, right-click one empty-handed to set A. Sneak-right-click another for the opposite corner B. Sneak-right-click A to disconnect. Anyone with local write access to the save's `structura-agent` directory can submit plans while connected. Keep the game unpaused.
+
+Run the [Python client](tools/anchor/agent.py) from a trusted local assistant. Replace WORLD with the save folder. Use `status`, then `inspect`, then `preview` before building. The [beam](tools/anchor/beam.json) and [pavilion](tools/anchor/pavilion.json) examples require ArchitectureCraft and Chisel. Survival uses finished inventory items. Undo is limited to the current selection. Offline checks cover the protocol and plans. In-game verification is pending.
+
+```sh
+python tools/anchor/agent.py WORLD status
+python tools/anchor/agent.py WORLD inspect
+python tools/anchor/agent.py WORLD preview tools/anchor/beam.json
+```
+
+## Building materials
+
+**HD building materials for Minecraft 1.7.10 with procedurally generated 64× textures, labPBR normals, emissive lighting, self-connecting pipes and configurable decorative panels.**
 
 Structura is a decoration-first mod: no machines, no progression, just surfaces. Every texture is generated from code, so the whole set shares one lighting model — metal reads as metal, glass reads as glass, and emissive panels actually light up under a PBR shaderpack.
 
@@ -64,7 +80,7 @@ Requires **JDK 17 or newer**.
 
 ```bash
 ./gradlew build
-# -> build/libs/structura-0.76.11.jar
+# -> build/libs/structura-0.76.11-anchor-dev.jar
 ```
 
 `./gradlew runClient` starts a development client with Angelica, NEI and CodeChickenCore already on the classpath, so shaders can be tested without assembling a pack.
@@ -88,7 +104,7 @@ MIT — see [LICENSE](LICENSE). Textures are generated procedurally and are cove
 
 ## 中文说明
 
-**Structura** 是一套面向 Minecraft 1.7.10 的高清建材模组：115 个方块 ID、287 个变体，贴图全部由代码程序化生成（64×，部分 512×），自带 labPBR 法线（`_n`）与高光/自发光（`_s`）。
+**Structura** 是一套面向 Minecraft 1.7.10 的高清建材模组。公开源码在 0.76.11 上增加了 0.94.0-dev 的 [AI 定位方块和本机实时施工接口](tools/anchor/README.md)。较新开发版存档请继续使用对应版本，避免方块缺失。
 
 - **光影**：需要 Angelica 2.2.x + 支持 labPBR 的光影包（BSL / Complementary 的 Neon 移植版）。不装光影时只有高清贴图，**自发光不亮**。
 - **安装**：jar 放进 `mods/`，客户端与服务端都要装；不需要额外资源包。

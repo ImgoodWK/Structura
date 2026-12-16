@@ -1,0 +1,5 @@
+{
+  "ops": [
+    {"op":"beam","from":[0,1,0],"rise":"east","length":6,"block":"chisel:hempcrete","meta":0}
+  ]
+}
