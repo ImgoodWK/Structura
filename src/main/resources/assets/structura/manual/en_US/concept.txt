@@ -4,4 +4,4 @@ A regular carving affects the selected face. The rim keeps the original surface,
 @ carbon_fiber,glass_cyber_neon,marble|Try the same outline with a different fill.
 > Depth on full blocks relies mainly on shading. Choose regular carving to keep a passage clear.
 # Add a truss
-Hold the Carving Tool and press Left Alt+W to open Design. Multi-block pieces need extra space. Use them for open trusses, armor or floor markings. Components and regular carvings have separate undo controls.
+Hold the Carving Tool, sneak and right-click air to open Design. Multi-block pieces need extra space. Use them for open trusses, armor or floor markings. Components and regular carvings have separate undo controls.

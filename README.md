@@ -6,6 +6,21 @@ This branch brings the AI Anchor from 0.94.0-dev to the 0.76.11 public source. I
 
 The [中文手册](docs/manual/0.93.0-dev/zh_CN.md) and [English manual](docs/manual/0.93.0-dev/en_US.md) cover the separate 0.93.0-dev build. [Earlier manual resources](https://github.com/ImgoodWK/Structura/tree/ec78efc084c4bd14726b62f4ff659c0ef6fa3a0b/src/main/resources/assets/structura/manual) remain available.
 
+## 雕刻笔上手 · Carving Tool in 0.94.0-dev
+
+以下操作适用于完整开发版 **0.94.0-dev**。公开主线 0.76.11-anchor-dev 没有这套面板。
+
+1. 手持雕刻笔，**右键空气**打开面板。鼠标停在左侧按钮上查看用途。**潜行（默认 Shift）+ 右键空气**可直达构件设计。
+2. 试做斜撑时选「斜撑 → B 一体横档」，宽 1 格、高 3 格。到「几何」选实体、浮雕或平面法线。想透空就把「选材 → 全部填面」设为「留空」。
+3. 墙前留一层空气，点「保存并启用」，右键墙面左上格。潜行右键已放构件可吸取设计。回设计台点「撤销施工」可撤销最近一组。
+4. 右键空气选「普通雕刻」即可刻图或写字。此时潜行右键方块会清除当前层。在选区模式下，同一动作会取消选区。
+
+[雕刻笔操作](src/main/resources/assets/structura/manual/zh_CN/shortcuts.txt) · [构件设计台](src/main/resources/assets/structura/manual/zh_CN/works.txt)
+
+**Full 0.94.0-dev build only.** Right-click air with the tool and hover over an action for help. Sneak and right-click air to open Design. Choose Truss B, set the size to 1 × 3 and pick Solid, Relief or Normal map under Shape. Leave a layer of air in front of the wall. Choose Save & use and right-click the top-left block. Sneak-use a component to copy it. Use Undo build in Design or choose Carve to resume single-face edits.
+
+[Carving controls](src/main/resources/assets/structura/manual/en_US/shortcuts.txt) · [Design guide](src/main/resources/assets/structura/manual/en_US/works.txt)
+
 ## AI Anchor
 
 Craft two anchors with two Construction Blanks, a compass and redstone dust. In single-player, right-click one empty-handed to set A. Sneak-right-click another for the opposite corner B. Sneak-right-click A to disconnect. Anyone with local write access to the save's `structura-agent` directory can submit plans while connected. Keep the game unpaused.

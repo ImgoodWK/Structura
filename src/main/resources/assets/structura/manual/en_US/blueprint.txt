@@ -1,12 +1,12 @@
 = Blueprints and themes
 # Duplicate a wall section
-- With the pen, use Left Alt+U on opposite corners of one plane, up to 64 cells. The size message confirms your session blueprint. Scanning again replaces it.
-- Rotate with Left Alt+R or mirror with Left Alt+M. Aim at the target origin and press Left Alt+I. Check costs and repeat there to confirm. Left Alt+X cancels the selection.
+- Choose Scan in the panel and right-click opposite corners of one plane, up to 64 cells. The size message confirms your session blueprint. Scanning again replaces it.
+- Rotate or mirror in Detail. Select Print and right-click the target origin. Check costs and right-click there again to confirm. Choose Cancel to discard the selection.
 ! A scan takes one face plus whole-block decoration. Blank cells can clear old designs and text. In survival, stock the four pen slots with matching fill materials and variants.
 # Change the palette
-Select a new fill. Enable custom tint to recolor. Use Left Alt+T on both corners and repeat to confirm. Test a small patch first. Check existing carved fills, text and whole-block colors. The underlying building blocks stay in place.
+Select a new fill. Enable custom tint to recolor. Choose Replace, right-click opposite corners and right-click the second again to confirm. Test a small patch first. Check existing carved fills, text and whole-block colors. The underlying building blocks stay in place.
 # Presets and colors
-Open Detail then Presets. Lock shape, slot, ink and text separately while sampling or recalling. Slots 1 to 4 map to up, right, down and left. Left click to load. Right click to save. Repeat within four seconds to overwrite a slot.
+Open Detail then Presets. Lock shape, slot, ink and text separately while sampling or recalling. Left-click any of the four presets to load it. Right-click to save. Repeat within four seconds to overwrite a slot.
 # Replace matching colors
-Click a target color. Aim at the original and use Left Alt+Left Shift+T. Fixed lettering takes priority over marking and body tint. Check the count and colors. Repeat at the same position within ten seconds. Ctrl+Z undoes the change.
+Choose a target color in Presets. Select Recolor and right-click the original color. Fixed lettering takes priority over marking and body tint. Check the count and colors. Right-click the same block again within ten seconds. Use Undo in the panel to revert.
 ! Creative operators only. Up to 512 editable cells in loaded chunks of this dimension. Status colors, lighting switches and base blocks stay intact. Manual edges and decals follow blueprint rotations and reflections. Letters stay upright.

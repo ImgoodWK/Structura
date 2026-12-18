@@ -1,13 +1,12 @@
-= Carving shortcuts
-Close menus and hold the Carving Tool. Hold Left Alt for the single keys below. Add Left Shift to cycle settings backwards.
-# Builds and areas
-- W opens Design. P samples a carved face, L toggles the sampling lock, B edits an area and X cancels the selection.
-- U scans a blueprint, I places it and T replaces a theme. Left Shift+T starts an admin color swap. Check the scope before confirming.
-- Comma cycles weathering brushes. Apply with O. Period cycles trims. Apply with N.
-# Shapes, lettering and signals
-- G changes profile, R rotation, M mirror, D depth, K rim and H glow.
-- F changes font, J margin, A alignment, V layout, C custom color and S signal source.
-# Save and restore
-- Left Alt+Left Shift+arrow saves a preset. Left Alt+arrow recalls one. Up, Right, Down and Left map to slots 1 through 4.
-- Ctrl+Z undoes regular edits. Ctrl+Y redoes them. Undo components in Design.
-> H alone in the book opens navigation help. Left Alt+H in the world adjusts glow.
+= Carving controls
+Hold the Carving Tool and right-click air. Choose an action on the left. Sneak and right-click air to open Design directly.
+# Single blocks and components
+- In Carve, right-click a block to carve or write. Sneak and right-click to erase the selected layer. Choose Sample and right-click a design to read it.
+- In Design, choose Save & use. Right-click to place a group. Sneak and right-click an existing component to copy its design.
+# Selections and blueprints
+- Choose Area, Replace, Wear or Trim. Right-click opposite corners. Check the preview and right-click the second corner again to confirm.
+- In Scan, right-click opposite corners. In Print, right-click the starting block twice to preview and confirm. Operators should check the range before using Recolor.
+- Choose Cancel to discard a selection. In selection mode, sneak and right-click a block to cancel and return to Carve.
+# Settings and history
+- In Detail, left-click to cycle forward or right-click to cycle back. Open Presets to lock settings. Left-click a preset to load it or right-click to save.
+- Use Undo or Redo in the panel for regular edits. For components, choose Undo build in Design.

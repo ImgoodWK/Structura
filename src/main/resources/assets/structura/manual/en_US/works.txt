@@ -1,6 +1,6 @@
 = Design a component
 # Build a 2×6 truss
-Hold the Carving Tool, close menus and press Left Alt+W. Choose Truss. A Riveted shows joints, B Braced has integral crossbars and C Open keeps just the side beams and diagonals.
+Hold the Carving Tool, sneak and right-click air to open Design. Choose Truss. A Riveted shows joints, B Braced has integral crossbars and C Open keeps just the side beams and diagonals.
 - In Size, set Width to 2, Height to 6 and Sections to 3. One grid square is one block. Width ranges from 1 to 8 and height from 1 to 16. The area limit is 64 blocks.
 - Click Widths linked to adjust each side separately. Try 6/32 for the left beam, 4/32 for the right and 3/32 for the brace. Set the crossbar separately. Linking again copies the left width to the right.
 # Fill one triangle
@@ -13,5 +13,5 @@ Use Armor for a column base. Choose a frame, panel, fittings and seams. Use Yard
 # Place, copy and refund
 - Choose Save & use. Right-click the top left of the wall. On floors, north is up, so start at the northwest corner. Armor and yard designs need backing under every occupied cell. Leave a layer of air in front for all modes.
 - In build mode, sneak and right-click a placed component to copy its design. Custom materials come from the current tool slots. Survival charges one item per distinct slot used per build, even when a slot serves many parts. Creative placement is free.
-- Press Left Alt+W and choose Undo build. Use the same tool in the same session and dimension, within 8 blocks of the starting point. Only the last intact group qualifies. Leave each original slot empty or with room for more of the same item.
-! Choose Carve under Left Alt+W to resume lettering or carving. Use Ctrl+Z for regular edits and Undo build for components.
+- Sneak and right-click air, then choose Undo build. Use the same tool in the same session and dimension, within 8 blocks of the starting point. Only the last intact group qualifies. Leave each original slot empty or with room for more of the same item.
+! Right-click air and select Carve to resume lettering or carving. Use Undo for regular edits and Undo build in Design for components.

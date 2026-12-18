@@ -2,7 +2,7 @@
 # Pick a project
 - Build a wall. Start with materials and recipes. Use the Edge Light Wand to tint a block, add edges and spread the finish across matching blocks.
 - Cut an inset or label a panel. Right-click air with the Carving Tool and select Shapes or Text. Each face stores its own design.
-- Add a truss, armor or parking bay. Hold the Carving Tool and press Left Alt+W. Leave space in front of the surface for the build.
+- Add a truss, armor or parking bay. Hold the Carving Tool, sneak and right-click air. Leave space in front of the surface for the build.
 - Make an indicator. Search for “status” and test redstone before choosing a machine signal.
 - Mark a route. Link Node Posts in the same group to trace paths or separate equipment bays.
 @ carbon_fiber,glass_cyber_neon,honeycomb_black,marble,cable_power,trim_base

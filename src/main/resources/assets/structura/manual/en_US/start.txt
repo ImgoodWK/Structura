@@ -6,5 +6,5 @@ Right-click the center with the Edge Light Wand. Choose a color and edge, then c
 # 3 Label the wall
 Right-click air with the Carving Tool, select Text and type 7. Close the panel and right-click the wall. In Text mode, sneak and right-click that face to erase the letter.
 # 4 Add a brace
-With the tool in hand and menus closed, press Left Alt+W. Choose Truss B, set width to 1 and height to 3, then choose Save & use. Right-click the top left of the wall. The brace runs down from there.
-> Press Left Alt+W and choose Carve to return to lettering. If a shortcut does nothing, close menus and check the held tool.
+With the tool in hand, sneak and right-click air. Choose Truss B, set width to 1 and height to 3, then choose Save & use. Right-click the top left of the wall. The brace runs down from there.
+> Right-click air and select Carve on the left to return to lettering.

@@ -1,8 +1,12 @@
 = Carving Tool
-# Two ways to right-click
+# Getting started
+Right-click air. Hover over the left buttons for instructions. Choose Carve for single faces. Sneak-use a block to cancel a selection.
+# First truss
+Choose Design, truss B, width 1 and height 3. Select Solid in Shape. Leave one air layer free. Choose Save & use and right-click the top-left wall block. To undo, sneak-use air and select Undo build.
+# Using the tool
 - Regular carving. Right-click air, choose Shapes or Text, then right-click a face to apply. Sneak and right-click to remove just the selected layer.
-- Building. Press Left Alt+W and choose Save & use. Right-click places a group. Sneak and right-click an existing component to copy it. Select Carve in the design screen to return to regular carving.
+- Building. Sneak and right-click air to open Design, then choose Save & use. Right-click places a group. Sneak and right-click an existing component to copy it. Select Carve in the design screen to return to regular carving.
 # Four material slots
 Right-click air, put a material in a slot and right-click that slot to select the fill. In survival a new regular fill costs one item. Reusing the same fill and lettering are free. Components charge per slot used across the group.
 @ carve_tool|The tool stores settings and supplies. Each block face stores its own carving.
-> Search the manual for “shortcuts” to see the key list.
+> Search the manual for “Carving controls” for modes and presets.

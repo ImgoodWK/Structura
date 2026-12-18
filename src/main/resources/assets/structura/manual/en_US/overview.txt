@@ -4,5 +4,5 @@ Open the Dye Table with the Edge Light Wand to set color, edges, animation, wear
 # Test a sample
 Right-click a building block with the Edge Light Wand. If the Dye Table opens, the block supports decoration. A similar-looking block from another mod may lack decoration data.
 - Check the range before spreading. A source with a wear mark spreads only the mark.
-- Switch to the Carving Tool and right-click air to choose Text. If the tool still places components, press Left Alt+W and choose Carve.
+- Switch to the Carving Tool and right-click air to choose Text. If the tool still places components, right-click air and choose Carve on the left.
 ! Decorations live on the tile entity. Copy designs before dismantling. A dropped item may lose the finish.
