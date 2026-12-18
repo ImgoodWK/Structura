@@ -126,7 +126,7 @@ public class BlockPanel extends BlockB {
         // 于是大板上的水渍/锈迹画出来是<b>整面的大板纹理</b>：
         // 每一格都被一块满格的图盖住（用户原话"印记变成全部覆盖"），
         // 而 16 掩码的拼接轮廓<b>一个都没用上</b>（"边缘那种拼接随机没了"）。
-        // 判据只有一份：{@code WearIcons.active} 与 {@code BlockB} 里完全一致。
+        // 判据只有一份：{@code WearIcons.active()} 与 {@code BlockB} 里完全一致。
         //
         // 顺序与 BlockB 一致：标线优先（三者不会同时打开，渲染器是分遍画的）。
         if (MarkIcons.active) {
@@ -135,7 +135,7 @@ public class BlockPanel extends BlockB {
         if (BorderIcons.active) {
             return BorderIcons.iconFor(world, x, y, z, side);
         }
-        if (WearIcons.active) {
+        if (WearIcons.active()) {
             IIcon w = WearIcons.activeIcon(world, x, y, z, side);
             if (w != null) {
                 return w;

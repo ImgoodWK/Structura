@@ -320,6 +320,7 @@ public class BlockB extends Block {
         // 这里一个都不登记。名字写错 Stitcher 会塞 missingno，那一格就是紫黑。
         for (int t = 1; t < DecorExtra.WEAR_COUNT; t++) {
             for (int k = 1; k <= DecorExtra.WEAR_MAX; k++) {
+                if (t == 1) WearIcons.attachFloorRust(k, reg.registerIcon(Structura.MODID + ":ctm_wear/1_flat/" + k));
                 WearIcons.attach(t, k,
                         reg.registerIcon(Structura.MODID + ":ctm_wear/" + t + "/" + k));
                 // 白色遮罩（0.52.1 水渍反射 / 0.61.0 油污虹彩）：RGB 全白、alpha 沿用原图。
@@ -424,7 +425,7 @@ public class BlockB extends Block {
         if (BorderIcons.active) {
             return BorderIcons.iconFor(world, x, y, z, side);
         }
-        if (WearIcons.active) {
+        if (WearIcons.active()) {
             // 印记的掩码每个面都不一样（顶面看水平四邻、侧面看左右 + 上下），
             // 一张 override 图表达不了，只能让原版逐面来问。
             IIcon w = WearIcons.activeIcon(world, x, y, z, side);

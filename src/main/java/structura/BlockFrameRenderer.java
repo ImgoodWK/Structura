@@ -199,17 +199,19 @@ public class BlockFrameRenderer implements ISimpleBlockRenderingHandler {
             }
         }
 
-        // ---- 第三遍：印记 ----
-        // 逐面取格子：四个侧面按 (x+z, y)、顶底按 (x, z)，和普通建材块同一套规则。
-        // 这里能逐面画是因为框架本来就是自己发六个面（见 drawFaces），不像方块方块
-        // 那样被"六面共用一张 override 图"卡住。
-        // 0.72.23：新八种存在"类型页"里，低三位可能是 0（焦痕）——
-        // 必须换成有效类型，否则框架上刷的焦痕会被读成"没刷"。
-        int wear = DecorExtra.effTypeOf(extra, DecorExtra.filmAt(world, x, y, z));
+        // 与普通建材共用拼接和水膜路径。
+        int filmData = DecorExtra.filmAt(world, x, y, z);
+        int wear = DecorExtra.effTypeOf(extra, filmData);
         int wearK = DecorExtra.wearStrength(extra);
-        if (wear != DecorExtra.WEAR_NONE && wearK > 0) {
+        if (wear != DecorExtra.WEAR_NONE && wearK > 0
+                && !(wear == DecorExtra.WEAR_WATER && WearIcons.filmByTesr && te instanceof TileDecor)) {
             rb.clearOverrideBlockTexture();
-            drawWearFaces(rb, block, world, x, y, z, wear, wearK);
+            WearIcons.begin(wear, wearK, filmData);
+            try {
+                structura.ctm.WearMesh.emit(rb, block, world, x, y, z, wear, wearK, 1, 1, 1);
+            } finally {
+                WearIcons.end();
+            }
         }
 
         // ---- 第四遍：标线（0.25.0）----
@@ -249,30 +251,6 @@ public class BlockFrameRenderer implements ISimpleBlockRenderingHandler {
             t.setColorOpaque_F(tint[0] * s, tint[1] * s, tint[2] * s);
             setNormal(t, side);
             renderFace(rb, block, x, y, z, side, icon);
-        }
-    }
-
-    /**
-     * 印记层：六个面各用自己那一张拼接瓦片。
-     *
-     * <p>0.28.0 起一格一张 64×64，掩码按四邻算、象限按格坐标奇偶选 ——
-     * 所以这里需要 {@code world} 才能知道邻居有没有同类型印记。
-     */
-    private void drawWearFaces(RenderBlocks rb, Block block, IBlockAccess world,
-                               int bx, int by, int bz, int wear, int wearK) {
-        Tessellator t = Tessellator.instance;
-        double x = bx;
-        double y = by;
-        double z = bz;
-        for (int side = 0; side < 6; side++) {
-            IIcon w = WearIcons.iconAt(world, bx, by, bz, side, wear, wearK);
-            if (w == null) {
-                continue;
-            }
-            float s = SHADE[side];
-            t.setColorOpaque_F(s, s, s);
-            setNormal(t, side);
-            renderFace(rb, block, x, y, z, side, w);
         }
     }
 

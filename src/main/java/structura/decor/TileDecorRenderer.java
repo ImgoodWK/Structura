@@ -14,7 +14,6 @@ import structura.BlockB;
 import structura.BlockBRenderer;
 import structura.ctm.BorderIcons;
 import structura.ctm.MarkIcons;
-import structura.ctm.WearCut;
 import structura.ctm.WearIcons;
 import structura.ctm.WearMesh;
 import structura.render.GlFilm;
@@ -204,7 +203,6 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
         // startDrawing / draw —— ISBRH 那条路上这两件事由区块构建器做。
         // TESR 里必须自己开、自己收，否则 addVertex 会抛 "Not tessellating!"。
         Tessellator t = Tessellator.instance;
-        t.startDrawingQuads();
         // ---- 0.55.0：把 Tessellator 的"亮度"标志清掉 ----
         //
         // RenderBlocks.renderFaceXxx 在 enableAO == false 时既不设颜色也不设亮度，
@@ -331,7 +329,7 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
             // 想找回来做 A/B：{@code -Dstructura.wear.waves=true}。
             double sec = (double) (world.getTotalWorldTime() & 0xFFFFF) + partialTicks;
             boolean wavy = WAVES && DecorFilm.waves(wear, td.film());
-            if (wavy) {
+            if (wavy && block.shouldSideBeRendered(world, x, y + 1, z, 1)) {
                 drawWavePass(t, world, x, y, z, wear, strength, sec,
                         dx * dx + dy * dy + dz * dz);
             }
@@ -354,8 +352,10 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
             // 排在最后：这一层是"水面的最外层"，压在体积色、起伏明暗和高光之上
             // 才像一层真的镜面。静态水渍也画（法线纯竖直，反射只随视角滑、不抖）；
             // 动态水渍把起伏层的法线一起带进来，反射图像会被水纹拉弯。
-            drawReflectPass(t, world, x, y, z, wear, strength, sec,
-                    dx, dy, dz, wavy, relief);
+            if (block.shouldSideBeRendered(world, x, y + 1, z, 1)) {
+                drawReflectPass(t, world, x, y, z, wear, strength, sec,
+                        dx, dy, dz, wavy, relief);
+            }
         } finally {
             // 五件事都必须复位：Tessellator、逐面取图开关、override、blockAccess、GL。
             // 漏任何一个都不是"这一格画错"，而是后面所有几何跟着错 —— 一律 finally。
@@ -366,7 +366,7 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
             // 偏移是 Tessellator 上的状态，不清掉的话**后面所有**几何都会跟着平移 ——
             // 满世界错位的代价比这一格不画大得多。
             t.setTranslation(0.0D, 0.0D, 0.0D);
-            WearIcons.glow = false;
+            WearIcons.glow(false);
             WearIcons.end();
             rb.clearOverrideBlockTexture();
             rb.blockAccess = null;
@@ -453,7 +453,7 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
         }
         boolean add = GlFilm.beginAdd();
         try {
-            WearIcons.glow = true;
+            WearIcons.glow(true);
             // 形状必须和主体**完全一致**：两边都走 {@link WearMesh#emit}，共用同一张
             // lattice 缓存（键含类型 + 掩码），所以高光是"同一份裁形再画一遍"，
             // 不会出现"水被啃掉了、高光还留着"的亮边。
@@ -472,7 +472,7 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
                 endQuads(t);
             }
         } finally {
-            WearIcons.glow = false;
+            WearIcons.glow(false);
             GlFilm.end(add);
         }
     }
@@ -617,9 +617,6 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
         if (ic == null) {
             return;
         }
-        cutType = wear;
-        WearCut.reset();
-        cutMask = WearCut.mask(world, x, y, z, 1, wear);
         // ---- 暗面：正常混合，把背光的那一半压下去 ----
         boolean film = GlFilm.beginWater();
         boolean noLight = GlFilm.beginNoLight();
@@ -651,16 +648,6 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
     }
 
     /** 一层起伏面：{@code WAVE_N × WAVE_N} 个四边形，逐顶点算法线色。 */
-    /**
-     * 当前这一格的裁形上下文 —— 起伏层和反射层都是<b>顶面</b>的独立网格，
-     * 必须和水膜用同一个 {@link WearCut#cut}、同一套噪声，否则会出现
-     * "水膜被裁掉了、起伏层还在那里画一个方块轮廓"。
-     *
-     * <p>15 = 四邻全接续 = 不收口，是中性值；两层用完不复位也不会误裁别的东西
-     * （这两个顶点函数只被这两层调用）。
-     */
-    private static int cutType;
-    private static int cutMask = 15;
 
     private static void waveGrid(Tessellator t, IIcon ic, int x, int y, int z,
                                  double sec, boolean lit) {
@@ -728,10 +715,6 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
             cr = 0.03F;
             cg = 0.10F;
             cb = 0.16F;
-        }
-        // 跨格裁形（0.54.0）：顶面 u 沿 +x、v 沿 +z，所以噪声坐标就是 (x+u, z+v)
-        if (cutMask != 15) {
-            a *= WearCut.cut(cutType, cutMask, u, v, x + u, z + v);
         }
         t.setColorRGBA_F(cr, cg, cb, (float) a);
         // UV 走 getInterpolatedU/V，和 RenderBlocks 顶面同一套映射：
@@ -873,7 +856,7 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
             }
             return;
         }
-        IIcon ic = WearIcons.maskIcon(wear, strength, 1, x, y, z);
+        IIcon ic = WearIcons.maskIcon(world, wear, strength, 1, x, y, z);
         if (ic == null) {
             if (!saidNoMask) {
                 saidNoMask = true;
@@ -882,9 +865,6 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
             }
             return;
         }
-        cutType = wear;
-        WearCut.reset();
-        cutMask = WearCut.mask(world, x, y, z, 1, wear);
         // 夜里反射要跟着暗：0=正午 11=深夜，取天空光衰减的 85%。
         // 名字是 calculateSkylightSubtracted(float)（MCP），1.7.10 里没有
         // getSkylightSubtracted 这个无参版本 —— 0.52.0 第一次构建就栽在这。
@@ -1075,10 +1055,6 @@ public class TileDecorRenderer extends TileEntitySpecialRenderer {
         // 那里已经按水痕明暗做了 95~240 的权重），所以深处接近镜面、薄处只有浅光。
         if (a > 0.88D) {
             a = 0.88D;
-        }
-        // 跨格裁形（0.54.0）：和水膜同一套函数，形状逐像素对齐
-        if (cutMask != 15) {
-            a *= WearCut.cut(cutType, cutMask, u, v, x + u, z + v);
         }
         t.setColorRGBA_F(ENV[0], ENV[1], ENV[2], (float) a);
         // 位置抬升只在动态时做：静态细浪只需要法线，几何保持一张平面，

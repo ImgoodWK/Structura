@@ -198,19 +198,20 @@ public class PanelRenderer implements ISimpleBlockRenderingHandler {
         }
 
         // ---- 第三遍：印记 ----
-        // 一格一张拼接瓦片：每面按自己的四邻算掩码、按格坐标奇偶选象限。
+        // 印记已有完整的面窗口，不再切大板象限。
         // 大板是自己发顶点的，所以直接问 WearIcons 要图，不经过 Block.getIcon。
         // 有效类型（含类型页）—— 见 DecorExtra.effType 的说明
         int wear = DecorExtra.effTypeOf(extra, DecorExtra.filmAt(world, x, y, z));
         int wearK = DecorExtra.wearStrength(extra);
-        if (wear != DecorExtra.WEAR_NONE && wearK > 0) {
+        if (wear != DecorExtra.WEAR_NONE && wearK > 0
+                && !(wear == DecorExtra.WEAR_WATER && WearIcons.filmByTesr)) {
             for (int side = 0; side < 6; side++) {
                 IIcon w = WearIcons.iconAt(world, x, y, z, side, wear, wearK);
                 if (w == null) {
                     continue;
                 }
                 float s = SHADE[side] * rs;
-                emitFace(t, w, side, 0, 0, x, y, z, s, s, s);
+                emitFace(t, w, side, -1, -1, x, y, z, s, s, s);
             }
         }
         return true;
@@ -226,10 +227,10 @@ public class PanelRenderer implements ISimpleBlockRenderingHandler {
      */
     private void emitFace(Tessellator t, IIcon icon, int side, int qx, int qz,
                           double x, double y, double z, float r, float g, float b) {
-        float u0 = quadU(icon, qx, 0.0D);
-        float u1 = quadU(icon, qx, 16.0D);
-        float v0 = quadV(icon, qz, 0.0D);
-        float v1 = quadV(icon, qz, 16.0D);
+        float u0 = qx < 0 ? icon.getMinU() : quadU(icon, qx, 0.0D);
+        float u1 = qx < 0 ? icon.getMaxU() : quadU(icon, qx, 16.0D);
+        float v0 = qz < 0 ? icon.getMinV() : quadV(icon, qz, 0.0D);
+        float v1 = qz < 0 ? icon.getMaxV() : quadV(icon, qz, 16.0D);
 
         double x0 = x;
         double x1 = x + 1.0D;

@@ -327,7 +327,7 @@ public class BlockBRenderer implements ISimpleBlockRenderingHandler {
                 // 贴图是 *_hl.png，独立于主体那张：两张图的 alpha 含义不同
                 // （主体=不透明度，高光=强度），混用会互相污染。
                 if (wearEff == DecorExtra.WEAR_WATER && WearIcons.glowReady()) {
-                    WearIcons.glow = true;
+                    WearIcons.glow(true);
                     film = GlFilm.beginAdd();
                     // 高光同样要跟着裁形走（0.54.0）——
                     // 这一层是加法混合，若仍用原版顶点，整块方脸的每一个像素都有叠加，
@@ -340,7 +340,7 @@ public class BlockBRenderer implements ISimpleBlockRenderingHandler {
                 // 三件事都要做：GL 复位、glow 复位、图标开关复位。
                 // 漏任何一个不是"这一格画错"，而是后面所有方块跟着错。
                 GlFilm.end(film);
-                WearIcons.glow = false;
+                WearIcons.glow(false);
                 WearIcons.end();
                 rb.clearOverrideBlockTexture();
             }
