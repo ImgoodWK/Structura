@@ -790,6 +790,11 @@ public class Structura {
     }
 
     @Mod.EventHandler
+    public void serverStarting(cpw.mods.fml.common.event.FMLServerStartingEvent event) {
+        event.registerServerCommand(new structura.agent.CommandAgentAccept(agent));
+    }
+
+    @Mod.EventHandler
     public void stopAgent(cpw.mods.fml.common.event.FMLServerStoppingEvent event) {
         agent.close();
     }

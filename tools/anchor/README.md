@@ -9,12 +9,28 @@
 3. 请本机助手针对聊天提示的存档操作。比如“看看 A 周围有多少照明、怪物和岩浆”“从 A 上方朝东建六步白色汉麻斜梁”“撤销刚才那批”。保持单人世界运行，Esc 菜单会暂停，切出时可用 F3+P 切换失焦暂停。
 4. 空手潜行右键 A 立即关闭。重选、拆除任一定位块、锚点卸载、死亡、换维度或离开世界也会结束会话。定位块随存档保留，再次点选生成新会话。**先撤销再重选**。只在信任本机工具时启用，能写入该目录的程序在会话中可以请求施工。
 
+## 动工前先选材
+
+请助手先核实定位范围和当前存档的 `palette`，按建筑用途列出实际需要的颜色和可用方块。一次确认下面几组，沿用玩家已指定的选项。推荐方案要说明主要效果和限制，缺少指定材料时请玩家决定替代方案。
+
+| 要确认的部位 | 推荐时列清的内容 |
+| --- | --- |
+| 墙面、标牌、框架、斜面 | 每种颜色对应的注册名和色号。同色连续面统一基材，包括形状内的基材。贴花需要换底板时先说明。 |
+| 楼板、楼梯、机位和标线 | 地面是否沿用墙材，色带和指示图案用什么材料，机位需要的净宽、深度和高度。 |
+| 主窗、天窗、侧窗和通道 | 逐面指定玻璃种类、颜色和透明度。多层玻璃也要核对内外层。 |
+| 灯具和装饰 | 列出 Structura 可定制灯箱、其他发光种类、色号及方块光。区分只让自身看起来亮的材料与能照亮邻格的光源。 |
+
+将选定材料对应到图纸再预览，先检查代表性小样。施工后分面用 `inspect --details` 对照方块、形状和方块光。协议 1 只支持普通屋面坡和斜梁等下文列出的操作。离线样例中的定制形状、发光半砖和贴花不能直接发给实时接口。
+
 ## 给本机 Agent 的调用顺序
 
-工具随主包放在 `assets/structura/agent/`。也可直接使用项目的 `tools/anchor/agent.py`，需 Python 3.9 或更新版本，无第三方依赖。下例在工具目录执行，WORLD 是含 level.dat 的存档目录，SESSION 是 status 返回的当前 session。路径有空格时加引号。
+工具随主包放在 `assets/structura/agent/`。也可直接使用项目的 `proj/tools/anchor/agent.py`，需 Python 3.9 或更新版本，无第三方依赖。下例在工具目录执行，WORLD 是含 level.dat 的存档目录，SESSION 是 status 返回的当前 session。路径有空格时加引号。
+
+首次连接可直接运行 `python agent.py WORLD connect`。它只读取当前会话，并在结果的 `connect` 对象中返回协议号、存档目录、工具路径、session 和可复制的 `statusCommand`。后续 inspect、palette、preview、build、undo 仍使用原有命令和同一 `--session`。`connect` 不创建 request，也不会改变游戏状态。旧版工具和协议 1 服务端会忽略这个额外对象。
 
 ```text
 python agent.py WORLD status
+python agent.py WORLD connect
 python agent.py WORLD inspect --session SESSION
 python agent.py WORLD inspect --from -2 -1 -2 --to 6 8 2 --details --session SESSION
 python agent.py WORLD palette --session SESSION
@@ -40,9 +56,27 @@ python agent.py WORLD preview pavilion.json --session SESSION
 python agent.py WORLD build pavilion.json --session SESSION
 ```
 
+### 大型图纸的分批施工
+
+协议 1 的服务端每次最多接受 512 格。工具层可以在不改变原图纸和协议请求的前提下生成分批清单。`split` 只读图纸并写本地 JSON，不接触世界：
+
+```text
+python agent.py WORLD split pavilion.json --output pavilion.batches.json
+```
+
+清单中的每批带有 `id`、`dependsOn`、`planned` 和仍兼容协议 1 的 `ops`。`fill` 会沿最长边递归分片，坡和斜梁保持升向并移动起点，超长 `line` 使用等价的逐格 `place`，避免改变取整结果。默认上限为 512 格，可以用 `--max-cells` 进一步降低上限。
+
+`batch` 默认是安全 dry-run。它按依赖顺序逐批发送 `preview`，核对服务端 `planned`、`placed` 和材料回执，不会放置方块：
+
+```text
+python agent.py WORLD batch pavilion.json --session SESSION
+```
+
+加 `--build` 后，每批仍先预演，再单独施工并核对 `placed == planned` 且 `missing` 为空。每个成功批次会原子更新旁边的 `pavilion.batch-state.json`，其中 `next` 是下一批索引。中途失败或超时会保留 `failedBatch`，超时状态标为 `unknown`，不要盲目重试。修复现场后用同一图纸和状态文件再次运行即可从 `next` 继续。也可以用 `--state PATH` 指定进度文件。协议层仍只收到原有的 `preview` 或 `build` 请求，服务端的 512 格、占位、材料、碰撞和回执检查保持不变。
+
 两个例子分别在空场测试。示例 `beam.json` 等价于六步东升连续斜梁。示例 `pavilion.json` 是有坡顶和灯带的四柱亭，A 设在西北底角，B 在 A 以东 8、上方 7、以南 8 格。占地 9×9，高 8 格，计划 127 格，其中 72 格为屋面。两图均需 Chisel 和 ArchitectureCraft。
 
-图纸为 UTF-8 JSON，顶层只有 `ops` 数组，每项必填 `op`、`from`、`block`。block 用 palette 中的完整注册名，meta 可省略，默认 0，上限由 maxMeta 给出。每个坐标恰好写一次。程序不会执行命令、任意代码或传入的方块实体数据。
+图纸为 UTF-8 JSON，顶层只有 `ops` 数组。普通操作必填 `op`、`from`、`block`，block 用 palette 中的完整注册名，meta 可省略，默认 0。`maxMeta` 是兼容旧客户端的上限，优先按 `allowedMeta` 返回的精确元数据数组选材（霓虹石当前只开放 0、3、7）；`blockLight` 按 `注册名@meta` 返回实际方块光。每个坐标恰好写一次。`lightbox` 是唯一的受限方块实体操作，它使用 `from`、`color`、`frameColor`、`pattern`、`brightness`、`mode`、`period`、`phase`、`minimum` 配置 Structura 灯箱，范围以 palette 返回的 lightbox 能力为准。程序不会执行命令、任意代码或传入任意 NBT。
 
 | op | 额外字段 | 几何 |
 | --- | --- | --- |
@@ -51,6 +85,9 @@ python agent.py WORLD build pavilion.json --session SESSION
 | line | to | 沿最长轴取整，画三维整格线，含两端 |
 | slope | rise、length、可选 upper | 从低端开始，每步水平一格并上升一格，长度包含起点 |
 | beam | rise、length | 每列下格为上半楔，上格为下半楔，组成连续 45 度斜梁 |
+| lightbox | color、frameColor、pattern、brightness、mode、period、phase、minimum | 放置并配置一个 `structura:structura_panel_lightbox@0`，亮度 0–15，可作为真实环境光源 |
+
+配置前核对 `palette.lightbox.configurable` 为 `true`，且 `palette.lightbox.block` 为 `structura:structura_panel_lightbox`，在 `allowedMeta` 中能查到该注册名的色号 0。旧版也可能有同名普通灯箱。若缺少定制能力或注册名不符，请保留灯位。图纸中的 `lightbox` 操作由游戏指定方块，不传 `block` 或 `meta`。
 
 ## 北岭建造约定
 
@@ -71,3 +108,19 @@ ArchitectureCraft 1.12.19 的普通屋面是 Shape=0。使用原生形状块及 
 - --details 增加 palette、rle、blockLight.levels、architecture。按 Y、Z、X 从小到大展开，X 变化最快。rle 为交替的零基材料索引和连续长度，-1 表示未知。光照为同序十六进制字符，? 表示未知。architecture 只列前 256 格并标明截断。没有背包明细、聊天内容或原始方块实体数据。
 - 游戏约每 5 秒刷新 session.json，每 5 个服务端 tick 检查一次 request.json。请求不超过 65536 字节，顶层字段为 session、id、expiresAt、action 及动作参数。id 为新的小写规范 UUID，expiresAt 为当前时间加 20000 毫秒的 Unix 毫秒时间戳。动作 inspect 可带 from、to、details，preview/build 带 ops，palette/undo 无参数。
 - 等待 result.json 中 session 与 id 都匹配再读 ok。工具退出码 0 为正常返回，1 为动作失败，2 为工具错误。过期、重复和选区已变的请求会被拒绝。超时后先核对回执和现场，避免重复施工。若提示游戏暂停，先返回世界让服务端继续运行。
+
+### 按坐标自动放置 A/B
+
+玩家可以继续手动放置并空手选点。需要按地图坐标选点时，先用带本版 Structura 的单人客户端进入世界，等待 `structura-agent/anchor-offer.json` 出现，再在本机运行：
+
+```text
+python agent.py "WORLD" anchors --a 280 72 -320 --b 423 72 -190
+```
+
+`anchors` 只接受游戏发布的一次性邀请。服务端会在同一个集成服务器 tick 中重新校验单人房主、当前维度、区块已加载、两个目标都是空气、没有方块实体或实体、玩家可编辑且能挖掘。生存模式还要有两个未改名的 `structura:structura_agent_anchor`，创造模式免费。任一点失败都会回滚另一点，绝不覆盖现有方块。成功后服务端自动选定 A/B 并生成普通 `session.json`，随后照常使用 `status`、`palette`、`inspect`、`preview` 和 `build`。坐标是绝对世界坐标，不能用相对 A 的偏移替代。
+
+自动放置不会绕过运行中的游戏，也不会直接修改 region 文件。邀请和回执分别使用 `anchor-offer.json`、`anchor-request.json`、`anchor-result.json`，有效期很短且 nonce 只能使用一次。
+
+### 远距离坐标的确认传送
+
+如果 A/B 所在区块尚未加载，`anchors` 会让游戏聊天栏显示一次性确认按钮。点击后，Structura 只对本地单人房主执行传送，预加载图纸范围的区块，再继续放置两枚定位方块。玩家不确认、邀请过期或目标有内容时不会传送和写入。命令也可手动输入：`/structura_agent_accept <invite>`。

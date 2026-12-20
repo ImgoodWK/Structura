@@ -3,6 +3,7 @@ from contextlib import redirect_stdout
 import io
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -74,6 +75,14 @@ class AgentTests(unittest.TestCase):
         self.assertTrue(status["ready"])
         self.assertEqual(status["session"], self.sid)
         self.assertEqual(status["a"], [-1, 64, 2])
+        self.assertEqual([p.name for p in self.folder.iterdir()], ["session.json"])
+
+    def test_connect_is_copyable_and_read_only(self):
+        info = self.cli("connect")["connect"]
+        self.assertEqual(info["protocol"], 1)
+        self.assertEqual(info["session"], self.sid)
+        self.assertEqual(Path(info["world"]), self.world.resolve())
+        self.assertIn(" status --session " + self.sid, info["statusCommand"])
         self.assertEqual([p.name for p in self.folder.iterdir()], ["session.json"])
 
     def test_cli_waits_on_disk(self):
@@ -150,10 +159,73 @@ class AgentTests(unittest.TestCase):
         self.cli("slope", "--length", 257, code=2)
         self.cli("slope", "--meta", -1, code=2)
 
+    def test_lightbox_examples_use_registered_name(self):
+        tools = Path(__file__).resolve().parent
+        block = "structura:structura_panel_lightbox"
+        for path in (tools / "README.md", tools / "quickstart" / "README.md"):
+            with self.subTest(path=path):
+                guide = path.read_text(encoding="utf-8")
+                self.assertIn(f"`{block}@0`", guide)
+                self.assertEqual(set(re.findall(r"structura:\w*panel_lightbox\b", guide)), {block})
+
+    def test_lightbox_plan_is_validated_and_counted(self):
+        plan = self.plan.with_name("灯箱.json")
+        self.write(plan, {"ops": [{"op": "lightbox", "from": [1, 2, 3],
+                                   "color": 65535, "frameColor": 4539728, "pattern": 0,
+                                   "brightness": 15, "mode": 0, "period": 40,
+                                   "phase": 0, "minimum": 0}]})
+        self.assertEqual(agent.op_cells(agent.read_json(plan)["ops"][0]), 1)
+        received = self.exchange("preview", plan)
+        self.assertEqual(received["ops"], agent.read_json(plan)["ops"])
+        with self.assertRaises(agent.AgentError):
+            agent.op_cells(dict(received["ops"][0], block="structura:structura_panel_lightbox"))
+        invalid = dict(agent.read_json(plan)["ops"][0], minimum=16)
+        with self.assertRaises(agent.AgentError):
+            agent.op_cells(invalid)
+
     def test_plan_and_game_failure(self):
         for command in ("preview", "build"):
             self.assertEqual(self.exchange(command, self.plan), dict(action=command, **agent.read_json(self.plan)))
         self.exchange("undo", ok=False)
+
+    def test_split_keeps_geometry_under_batch_limit(self):
+        plan = self.plan.with_name("大型.json")
+        self.write(plan, {"ops": [
+            {"op": "fill", "from": [0, 0, 0], "to": [9, 9, 9], "block": "minecraft:stone"},
+            {"op": "beam", "from": [0, 20, 0], "rise": "east", "length": 256,
+             "block": "chisel:hempcrete", "meta": 0},
+            {"op": "line", "from": [0, 40, 0], "to": [0, 40, 600], "block": "minecraft:glass"}
+        ]})
+        manifest = agent.split_manifest(plan)
+        self.assertEqual(manifest["planned"], 1000 + 512 + 601)
+        self.assertGreater(len(manifest["batches"]), 3)
+        self.assertTrue(all(batch["planned"] <= 512 for batch in manifest["batches"]))
+        self.assertEqual(manifest["batches"][0]["dependsOn"], [])
+        self.assertEqual(manifest["batches"][1]["dependsOn"], [manifest["batches"][0]["id"]])
+        beam_ops = [op for batch in manifest["batches"] for op in batch["ops"] if op["op"] == "beam"]
+        self.assertEqual(sum(op["length"] * 2 for op in beam_ops), 512)
+        line_ops = [op for batch in manifest["batches"] for op in batch["ops"] if op["op"] == "place"]
+        self.assertEqual(len(line_ops), 601)
+
+    def test_batch_preview_is_dry_run(self):
+        plan = self.plan.with_name("分批.json")
+        self.write(plan, {"ops": [{"op": "fill", "from": [0, 0, 0], "to": [8, 8, 8],
+                                   "block": "minecraft:stone"}]})
+        calls = []
+
+        def preview(folder, expected, body):
+            calls.append(body["action"])
+            return {"ok": True, "planned": sum(agent.op_cells(op) for op in body["ops"]),
+                    "placed": 0, "missing": {}, "session": self.sid}
+
+        with mock.patch.object(agent, "submit", preview):
+            args = agent.parse_args([str(self.world), "batch", str(plan), "--session", self.sid])
+            result = agent.run(args)
+        self.assertTrue(result["ok"])
+        self.assertTrue(result["dryRun"])
+        self.assertTrue(calls)
+        self.assertEqual(set(calls), {"preview"})
+        self.assertFalse(plan.with_name("分批.batch-state.json").exists())
 
     def test_no_permission(self):
         self.session(canBuild=False)
@@ -169,7 +241,7 @@ class AgentTests(unittest.TestCase):
             self.plan.write_text(invalid, encoding="utf-8")
             self.cli("preview", self.plan, code=2)
         self.write(self.plan, {"ops": [{"op": "place", "block": "汉" * 22000}]})
-        self.assertEqual(self.cli("build", self.plan, code=2)["error"], "too_large")
+        self.assertEqual(self.cli("build", self.plan, code=2)["error"], "plan")
         self.assertFalse(self.request.exists())
 
     def test_request_size_boundary(self):
