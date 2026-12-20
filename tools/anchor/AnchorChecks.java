@@ -39,7 +39,37 @@ public final class AnchorChecks {
         }
     }
 
+    private static void teleportConsent() {
+        Pos a = new Pos(280,148,-320), b = new Pos(423,66,-190);
+        TeleportPrompt first = new TeleportPrompt(a,b,0,5000L);
+        expect(first.x == 351 && first.z == -255 && first.dimension == 0, "midpoint matches displayed destination");
+        expect(first.expiresAt == 185000L && first.waiting(5001L), "three minute prompt");
+        expect(first.poll(5010L) == TeleportPrompt.Decision.WAITING, "no implicit acceptance");
+        first.answer(true,5011L);
+        first.answer(false,5012L); // onGuiClosed
+        first.answer(true,5013L);
+        expect(first.poll(5014L) == TeleportPrompt.Decision.ACCEPT, "first decision wins");
+        expect(first.poll(5015L) == TeleportPrompt.Decision.CLOSED, "single consumption");
+        TeleportPrompt next = new TeleportPrompt(b,a,0,6000L);
+        first.answer(true,6010L);
+        expect(next.waiting(6011L), "old screen cannot answer new request");
+        next.answer(false,6012L);
+        next.answer(true,6013L);
+        expect(next.poll(6014L) == TeleportPrompt.Decision.CANCEL, "dismissal is final");
+        TeleportPrompt late = new TeleportPrompt(a,b,0,0L);
+        late.answer(true,late.expiresAt);
+        expect(late.poll(late.expiresAt) == TeleportPrompt.Decision.EXPIRED, "reject at deadline");
+        TeleportPrompt paused = new TeleportPrompt(a,b,0,0L);
+        paused.answer(true,1L);
+        expect(paused.poll(paused.expiresAt) == TeleportPrompt.Decision.EXPIRED, "paused server rechecks time");
+        TeleportPrompt stale = new TeleportPrompt(a,b,0,0L);
+        stale.invalidate();
+        stale.answer(true,1L);
+        expect(stale.poll(2L) == TeleportPrompt.Decision.CLOSED, "session ended before answer");
+    }
+
     public static void main(String[] args) throws Exception {
+        teleportConsent();
         Pos a = new Pos(-17,64,-33);
         Plot point = new Plot(a,null,256);
         Plot reverse = new Plot(a,new Pos(-25,60,-20),256);

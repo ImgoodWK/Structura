@@ -15,7 +15,9 @@ public final class StructuraClient {
     private StructuraClient() {
     }
 
-    public static void init() {
+    public static void init(structura.agent.AgentBridge agent) {
+        cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(
+                new structura.agent.GuiAnchorTeleport.Opener(agent));
         if (BlockShapeB.RENDER_ID < 0) {
             BlockShapeB.RENDER_ID = RenderingRegistry.getNextAvailableRenderId();
             RenderingRegistry.registerBlockHandler(new RenderShapeB());

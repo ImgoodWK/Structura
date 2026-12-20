@@ -299,6 +299,33 @@ class AgentTests(unittest.TestCase):
         with mock.patch.object(agent.time, "sleep", side_effect=game):
             self.assertEqual(self.cli("inspect")["stage"], "match")
 
+    def test_bootstrap_ignores_old_id_and_non_boolean_ok(self):
+        request = dict(id=str(uuid.uuid4()))
+        result = self.folder / "anchor-result.json"
+        self.write(result, dict(id="old", ok=True))
+        success = dict(id=request["id"], ok=True, placed=2)
+        replies = iter((dict(id=request["id"], ok=1), dict(id=request["id"], ok="false"), success))
+        with mock.patch.object(agent.time, "sleep", side_effect=lambda _: self.write(result, next(replies))):
+            self.assertEqual(agent.await_bootstrap_result(self.folder, request), success)
+
+    def test_bootstrap_returns_cancellation_and_expiry(self):
+        for error, elapsed in (("Teleport cancelled", 1), ("Teleport confirmation expired", 201)):
+            with self.subTest(error=error):
+                request = dict(id=str(uuid.uuid4()))
+                failure = dict(id=request["id"], ok=False, error=error)
+                self.write(self.folder / "anchor-result.json", failure)
+                with mock.patch.object(agent.time, "monotonic", side_effect=[0, elapsed]):
+                    self.assertEqual(agent.await_bootstrap_result(self.folder, request), failure)
+
+    def test_bootstrap_timeout_preserves_request_id(self):
+        self.write(self.folder / "anchor-offer.json", dict(protocol=1, active=True, dimension=-1,
+                   nonce=str(uuid.uuid4()), expiresAt=agent.now_ms() + 30_000))
+        with mock.patch.object(agent.time, "monotonic", side_effect=[0, 205]):
+            reply = self.cli("anchors", "--a", 0, 64, 0, "--b", 5, 64, 5, code=2)
+        self.assertEqual(reply["error"], "timeout")
+        self.assertEqual(reply["id"], agent.read_json(self.folder / "anchor-request.json")["id"])
+        self.assertIn("勿盲目重试", reply["message"])
+
     def test_timeout_keeps_request_and_id(self):
         with mock.patch.object(agent, "WAIT_SECONDS", 0):
             reply = self.cli("undo", code=2)

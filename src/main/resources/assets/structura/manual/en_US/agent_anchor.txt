@@ -1,6 +1,7 @@
 = AI anchors and live building
 @agent_anchor|Craft two anchors with two Construction Blanks, one compass and one redstone dust in any arrangement.
 Use `python agent.py WORLD connect` for a copyable local connection record. It is read-only and returns the protocol, session and a status command.
+- For distant anchors, close other screens to review A, B and the landing in a separate dialog. Choose Teleport to load the target chunks and try placement. Cancel, press Esc or wait three minutes to decline.
 # Select a site in single-player
 - Right-click with an empty hand to set A. The local assistant can work within 16 blocks on each axis. The default survey extends 6 blocks each way.
 - Sneak-right-click a second anchor empty-handed to set B. The two opposite corners define an inclusive box in either order. A stays the origin. Both anchors are protected.

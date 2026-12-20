@@ -785,13 +785,8 @@ public class Structura {
         cpw.mods.fml.common.FMLCommonHandler.instance().bus().register(agent);
 
         if (event.getSide() == Side.CLIENT) {
-            StructuraClient.init();
+            StructuraClient.init(agent);
         }
-    }
-
-    @Mod.EventHandler
-    public void serverStarting(cpw.mods.fml.common.event.FMLServerStartingEvent event) {
-        event.registerServerCommand(new structura.agent.CommandAgentAccept(agent));
     }
 
     @Mod.EventHandler
